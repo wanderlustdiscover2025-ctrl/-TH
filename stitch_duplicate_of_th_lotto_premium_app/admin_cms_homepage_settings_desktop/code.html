@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CMS Admin - Homepage Settings</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#c0ac00",
+              "surface-tint": "#006e1d",
+              "on-secondary-fixed-variant": "#005314",
+              "outline-variant": "#bfcab9",
+              "primary": "#00631a",
+              "on-background": "#191c1d",
+              "surface-bright": "#f8f9fa",
+              "outline": "#6f7a6c",
+              "primary-fixed": "#97f994",
+              "on-tertiary-container": "#484000",
+              "on-error-container": "#93000a",
+              "tertiary": "#6a5f00",
+              "surface": "#f8f9fa",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-fixed-variant": "#504700",
+              "secondary": "#006e1d",
+              "background": "#f8f9fa",
+              "surface-variant": "#e1e3e4",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#3f4a3d",
+              "on-primary": "#ffffff",
+              "on-primary-container": "#c6ffbf",
+              "on-primary-fixed": "#002204",
+              "surface-container-high": "#e7e8e9",
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#fce42b",
+              "secondary-fixed-dim": "#7cdc7b",
+              "primary-fixed-dim": "#7cdc7b",
+              "on-secondary-container": "#097522",
+              "on-surface": "#191c1d",
+              "on-primary-fixed-variant": "#005314",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-fixed": "#002204",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#97f994",
+              "on-tertiary-fixed": "#201c00",
+              "inverse-surface": "#2e3132",
+              "inverse-primary": "#7cdc7b",
+              "surface-dim": "#d9dadb",
+              "error-container": "#ffdad6",
+              "secondary-container": "#97f994",
+              "primary-container": "#1a7e2a",
+              "error": "#ba1a1a",
+              "tertiary-fixed-dim": "#dec800",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef",
+              "inverse-on-surface": "#f0f1f2"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "Prompt"],
+              "body": ["Manrope", "Prompt"],
+              "label": ["Inter", "Prompt"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body { font-family: 'Prompt', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-zinc-50 dark:bg-zinc-950 h-screen w-64 border-r border-zinc-200 dark:border-zinc-800 font-manrope text-sm">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-green-700">CMS Admin</h1>
+<p class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-full transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 rounded-full font-semibold active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="view_carousel" style="font-variation-settings: 'FILL' 1;">view_carousel</span>
+<span>Banner Sliders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-full transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="text_fields">text_fields</span>
+<span>Marquee Text</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-full transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="Layers">layers</span>
+<span>Popups</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-full transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-zinc-100 dark:bg-zinc-900 rounded-2xl">
+<p class="text-xs font-bold text-zinc-400 mb-2">Home Content</p>
+<button class="w-full py-2 bg-green-700 text-white rounded-xl font-bold hover:bg-green-800 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+                Preview Site
+            </button>
+</div>
+</aside>
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar (Execution from JSON) -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-6 h-16 w-full bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 font-manrope text-sm font-medium">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-zinc-400">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-1.5 bg-zinc-100 dark:bg-zinc-800 border-none rounded-full w-64 focus:ring-2 focus:ring-green-700 transition-all" placeholder="Search components..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-px bg-zinc-200 dark:bg-zinc-800 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold">Admin User</p>
+<p class="text-[10px] text-green-700 dark:text-green-500 uppercase">Super Admin</p>
+</div>
+<img alt="Admin profile" class="w-10 h-10 rounded-full border-2 border-green-700" data-alt="Professional headshot of a smiling male executive with short dark hair in a corporate setting with soft background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-HrY_nyUODrPj26r2zrKyDh6E-zMxYcAsf6W67VeMsNogktBGT4M7V3wqZRfILbKSiD7xQcrqLtUIrXGe7DtKmSxK1jjDmQHXLcHSGKhDQk6yib1Dtdam_DFEcd_xcq7hql2VRWwpxvPZbrhWtTXc5qa7IcQNJG9zyMNqCZIhcMruAjYnYfsSl49Ip8ISiaq90_H12Ivnq9nNcX80BSd79Dbvy9PneOD0IponazA2mXPOcreZQpZurkhFfBRPw2V9HGM2-5qMiovN"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight text-zinc-900">จัดการเนื้อหาหน้าหลัก</h2>
+<p class="text-zinc-500 mt-1">ปรับแต่งแบนเนอร์ ข้อความวิ่ง และป๊อปอัพสำหรับหน้าแรกของเว็บไซต์</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 bg-zinc-200 text-zinc-700 font-bold rounded-full hover:bg-zinc-300 transition-all">ยกเลิก</button>
+<button class="px-6 py-2.5 bg-green-700 text-white font-bold rounded-full hover:bg-green-800 shadow-lg shadow-green-900/20 transition-all">บันทึกการเปลี่ยนแปลง</button>
+</div>
+</div>
+<!-- Bento Layout Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Section 1: Banner Sliders (8 cols) -->
+<section class="lg:col-span-12 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-700" data-icon="view_carousel">view_carousel</span>
+<h3 class="text-xl font-bold">Banner Sliders</h3>
+<span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold">4 ACTIVE</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 border border-green-200 rounded-full font-bold hover:bg-green-100 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Add New Slide
+                        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Banner Card 1 -->
+<div class="group relative bg-white border border-zinc-200 rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-zinc-200/50 transition-all duration-300">
+<div class="aspect-[16/9] w-full relative">
+<img alt="Lottery Banner" class="w-full h-full object-cover" data-alt="Vibrant luxury golden lottery machine with colorful balls and glowing lights on a deep emerald green background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFWnHnDq56pgR_4-uuSEJ-yo8VYHe08y5_7QU8lhSnw1IfQI_FuvUUbKgCXeJznYcIwD5O3lMj_Ii7-bADRtcC_Y2GzEfxtodwabMPVSX2znOf-XNCVnXYRseHeLNeUHWBGUm_Gul7ba2li4O8_YAULsO_BEj46L1sdBmM7Wi-Mk_Y3JmKsUXNwA3Hv3-gjQ20BVCO9sM-Bm9RsIDh13EjJ1ampuDDMYS1xqjZIhZOFWStc3t2eP4IeSAtAhmVB93JZJLVC6wDOvz1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute top-3 right-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-zinc-900">แจกโชคใหญ่ประจำสัปดาห์</h4>
+<p class="text-xs text-zinc-500 mb-4">Last update: 2 hours ago</p>
+<div class="flex items-center justify-between pt-3 border-t border-zinc-100">
+<div class="flex gap-2">
+<button class="p-2 bg-zinc-50 text-zinc-600 rounded-full hover:bg-zinc-100 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-2 bg-zinc-50 text-red-600 rounded-full hover:bg-red-50 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-green-600 uppercase">Visible</span>
+</div>
+</div>
+</div>
+<!-- Banner Card 2 -->
+<div class="group relative bg-white border border-zinc-200 rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-zinc-200/50 transition-all duration-300">
+<div class="aspect-[16/9] w-full relative">
+<img alt="Gold Bars" class="w-full h-full object-cover" data-alt="Close-up of sparkling gold bars stacked neatly with elegant bokeh lighting and premium luxury aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA22buyddLaEWgT_unxqf-0uCrYVackbGTcDgWk43IZuuBmZGlD9W0ZqL5BviyFkbP-B4Supx6gOEOvpTPvObWVeglUF9ObHRKX4jmpiu0Cwlmu-d6hi1VC_PbptN21ZZ7YFuQhYLzgRKemGghdpqlnZyurM7368N-anWVuhYyNf6hCA8Ej1AsKAwHxT5oT7mJS5fT58tK079ToS3gpIyXaRzjMo14OMbE6SuD-dXDtGkCqxSMab_7Y6a4EUg3s1KyQp8GjfKly_YrR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute top-3 right-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-zinc-900">โปรโมชั่นสมาชิกใหม่</h4>
+<p class="text-xs text-zinc-500 mb-4">Last update: 1 day ago</p>
+<div class="flex items-center justify-between pt-3 border-t border-zinc-100">
+<div class="flex gap-2">
+<button class="p-2 bg-zinc-50 text-zinc-600 rounded-full hover:bg-zinc-100 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-2 bg-zinc-50 text-red-600 rounded-full hover:bg-red-50 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-green-600 uppercase">Visible</span>
+</div>
+</div>
+</div>
+<!-- Banner Card 3 -->
+<div class="group relative bg-white border border-zinc-200 rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-zinc-200/50 transition-all duration-300">
+<div class="aspect-[16/9] w-full relative">
+<img alt="Lucky Numbers" class="w-full h-full object-cover opacity-80 grayscale" data-alt="Abstract colorful numbers floating in a digital space with soft neon glows and futuristic technology vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy1iH0NjrDgAGfXpl2rqUKyCVJs_JHpD0x5gG8w1EOSW6w6UIEmiR6zowfkpwi0v4vzyuV5R_RSHM94KRcRNrMmN9FWtzKNp2hQNK5aowc-_sEfxxBGjQRhedrFW5PMc4L3y9hDwUTAh0Hwc5ubpuLzuYOVn90527d4ypMIFLZNVrbYrJqxgFG7dMCcYBls3zawRGN1MMKnTuUSOQQvTp4zGxf3ULPbpVtxsKR7C7s_k2tID2wTDpcCZehXgvb7x-aCNhcR7-47-2w"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-white text-[10px] font-bold tracking-widest uppercase">Inactive</span>
+</div>
+<div class="absolute top-3 right-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-zinc-400">หวยลาว ออกผลวันนี้!</h4>
+<p class="text-xs text-zinc-500 mb-4">Last update: 5 days ago</p>
+<div class="flex items-center justify-between pt-3 border-t border-zinc-100">
+<div class="flex gap-2">
+<button class="p-2 bg-zinc-50 text-zinc-600 rounded-full hover:bg-zinc-100 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-2 bg-zinc-50 text-red-600 rounded-full hover:bg-red-50 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-zinc-400 uppercase">Hidden</span>
+</div>
+</div>
+</div>
+<!-- Add Button Card -->
+<button class="group flex flex-col items-center justify-center bg-zinc-50 border-2 border-dashed border-zinc-200 rounded-3xl aspect-[16/21] hover:bg-zinc-100 hover:border-green-300 transition-all transition-duration-300">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-green-700" data-icon="add">add</span>
+</div>
+<span class="mt-4 font-bold text-zinc-500 group-hover:text-green-700">Add New Banner</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Marquee Text (6 cols) -->
+<section class="lg:col-span-6 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-700" data-icon="text_fields">text_fields</span>
+<h3 class="text-xl font-bold">Marquee Text Settings</h3>
+</div>
+<div class="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm">
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-bold text-zinc-700 mb-2">Announcement Content</label>
+<textarea class="w-full bg-zinc-50 border-zinc-200 rounded-2xl p-4 focus:ring-2 focus:ring-green-700 focus:border-transparent transition-all" placeholder="Enter marquee text here..." rows="3">ยินดีต้อนรับสู่ TH-LOTTO เว็บหวยออนไลน์อันดับ 1 มั่นคง ปลอดภัย จ่ายจริง 100% | ติดต่อสอบถามได้ที่ LINE: @thlotto ตลอด 24 ชม.</textarea>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-bold text-zinc-700 mb-2">Scrolling Speed</label>
+<div class="flex items-center gap-4">
+<input class="flex-1 accent-green-700 h-2 bg-zinc-200 rounded-full appearance-none" max="10" min="1" type="range" value="5"/>
+<span class="text-sm font-bold text-green-700">Normal (5)</span>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-zinc-700 mb-2">Brand Color Theme</label>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-green-700 ring-2 ring-offset-2 ring-green-700"></button>
+<button class="w-8 h-8 rounded-full bg-amber-500"></button>
+<button class="w-8 h-8 rounded-full bg-rose-600"></button>
+<button class="w-8 h-8 rounded-full bg-zinc-900"></button>
+<button class="w-8 h-8 rounded-full bg-white border border-zinc-200"></button>
+</div>
+</div>
+</div>
+<div class="bg-zinc-900 rounded-2xl p-4 overflow-hidden">
+<p class="text-[10px] text-zinc-500 uppercase font-bold mb-2">Live Preview</p>
+<div class="bg-green-700 text-white py-1 px-4 rounded font-medium whitespace-nowrap marquee-preview">
+                                    ยินดีต้อนรับสู่ TH-LOTTO เว็บหวยออนไลน์อันดับ 1 มั่นคง ปลอดภัย จ่ายจริง 100% | ติดต่อสอบถามได้ที่ LINE: @thlotto ตลอด 24 ชม.
+                                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Welcome Popup (6 cols) -->
+<section class="lg:col-span-6 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-700" data-icon="Layers">layers</span>
+<h3 class="text-xl font-bold">Welcome Popup</h3>
+</div>
+<div class="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row gap-6">
+<div class="flex-1 space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-zinc-700">Popup Activation</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Title</label>
+<input class="w-full bg-zinc-50 border-zinc-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-green-700" type="text" value="สมาชิกใหม่รับเครดิตฟรี!"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Body Content</label>
+<textarea class="w-full bg-zinc-50 border-zinc-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-green-700" rows="2">สมัครสมาชิกวันนี้ พร้อมรับโบนัสพิเศษ 100% และเครดิตฟรี 50 บาท ทันทีไม่ต้องฝาก</textarea>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">CTA Button Text</label>
+<input class="w-full bg-zinc-50 border-zinc-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-green-700" type="text" value="รับโบนัสเดี๋ยวนี้"/>
+</div>
+</div>
+<!-- Mobile Preview Frame -->
+<div class="w-48 bg-zinc-100 rounded-[2rem] p-2 border-4 border-zinc-200 shrink-0 self-start hidden md:block">
+<div class="bg-zinc-800 rounded-[1.5rem] h-64 w-full relative overflow-hidden flex flex-col items-center justify-center p-4">
+<div class="w-10 h-0.5 bg-zinc-600 absolute top-2 rounded-full"></div>
+<!-- Popup Modal Mockup -->
+<div class="bg-white rounded-2xl p-3 w-full animate-pulse shadow-2xl relative z-10">
+<div class="w-full h-16 bg-green-100 rounded-xl mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-700 text-xl" data-icon="card_giftcard">card_giftcard</span>
+</div>
+<div class="h-2 w-3/4 bg-zinc-200 rounded mb-1"></div>
+<div class="h-1.5 w-full bg-zinc-100 rounded mb-0.5"></div>
+<div class="h-1.5 w-1/2 bg-zinc-100 rounded mb-3"></div>
+<div class="h-6 w-full bg-green-700 rounded-lg"></div>
+</div>
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<p class="text-[10px] text-center mt-2 font-bold text-zinc-500">MOBILE PREVIEW</p>
+</div>
+</div>
+</section>
+<!-- Advanced Settings Section (Bento Grid Style Extra) -->
+<section class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-green-700 rounded-3xl p-6 text-white flex flex-col justify-between overflow-hidden relative group">
+<span class="material-symbols-outlined text-green-400/30 text-8xl absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<h4 class="text-lg font-bold">SEO Optimization</h4>
+<p class="text-green-100/80 text-sm mt-2">Manage meta titles, descriptions, and keywords for search engines.</p>
+</div>
+<button class="mt-8 px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-xl text-sm font-bold w-fit transition-all">Configure SEO</button>
+</div>
+<div class="bg-zinc-900 rounded-3xl p-6 text-white flex flex-col justify-between overflow-hidden relative group">
+<span class="material-symbols-outlined text-zinc-700/50 text-8xl absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform" data-icon="analytics">analytics</span>
+<div>
+<h4 class="text-lg font-bold">Banner Analytics</h4>
+<p class="text-zinc-400 text-sm mt-2">Track CTR and impressions for each active banner slide.</p>
+</div>
+<button class="mt-8 px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-xl text-sm font-bold w-fit transition-all">View Reports</button>
+</div>
+<div class="bg-white border border-zinc-200 rounded-3xl p-6 flex flex-col justify-between overflow-hidden relative group">
+<div class="flex items-center justify-between">
+<h4 class="text-lg font-bold text-zinc-900">System Logs</h4>
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+</div>
+<div class="mt-4 space-y-2">
+<div class="flex items-center gap-2 text-xs text-zinc-500">
+<span class="w-1.5 h-1.5 rounded-full bg-zinc-300"></span>
+<span>Admin updated Banner #2 (10:45 AM)</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-zinc-500">
+<span class="w-1.5 h-1.5 rounded-full bg-zinc-300"></span>
+<span>System changed popup status (Yesterday)</span>
+</div>
+</div>
+<button class="mt-8 text-green-700 text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                            See full activity <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto p-6 border-t border-zinc-200 text-center text-zinc-500 text-xs">
+<p>© 2024 CMS Content Management System. All rights reserved. Version 2.4.0-Stable</p>
+</footer>
+</div>
+</body></html>

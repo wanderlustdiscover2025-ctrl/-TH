@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Console - Promotions &amp; Articles</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .font-prompt { font-family: 'Prompt', sans-serif; }
+        .font-label { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "tertiary-container": "#c0ac00",
+              "primary": "#00631a",
+              "tertiary-fixed": "#fce42b",
+              "surface-variant": "#e1e3e4",
+              "secondary": "#006e1d",
+              "on-primary-container": "#c6ffbf",
+              "on-tertiary-container": "#484000",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-container": "#097522",
+              "inverse-primary": "#7cdc7b",
+              "error": "#ba1a1a",
+              "on-surface-variant": "#3f4a3d",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-background": "#191c1d",
+              "surface": "#f8f9fa",
+              "on-tertiary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "inverse-on-surface": "#f0f1f2",
+              "primary-fixed-dim": "#7cdc7b",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#201c00",
+              "secondary-container": "#97f994",
+              "surface-container-low": "#f3f4f5",
+              "surface-tint": "#006e1d",
+              "surface-container": "#edeeef",
+              "on-tertiary-fixed-variant": "#504700",
+              "secondary-fixed": "#97f994",
+              "outline": "#6f7a6c",
+              "on-error": "#ffffff",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed": "#002204",
+              "background": "#f8f9fa",
+              "on-primary-fixed-variant": "#005314",
+              "tertiary": "#6a5f00",
+              "primary-container": "#1a7e2a",
+              "outline-variant": "#bfcab9",
+              "tertiary-fixed-dim": "#dec800",
+              "surface-dim": "#d9dadb",
+              "on-secondary-fixed-variant": "#005314",
+              "primary-fixed": "#97f994",
+              "on-primary-fixed": "#002204",
+              "surface-bright": "#f8f9fa",
+              "secondary-fixed-dim": "#7cdc7b",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-200 bg-slate-50 flex flex-col h-screen py-6 z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-emerald-900 leading-tight">System Admin</h2>
+<p class="text-xs text-slate-500 font-medium">Managing Promotions</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-600 mx-4 my-1 flex items-center px-4 py-3 hover:bg-emerald-50 rounded-full transition-all hover:translate-x-1 duration-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<!-- Active Tab: Promotions/Content -->
+<a class="bg-emerald-600 text-white rounded-full shadow-lg shadow-emerald-200 mx-4 my-1 flex items-center px-4 py-3 active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="campaign">campaign</span>
+<span class="font-medium text-sm">Promotions</span>
+</a>
+<a class="text-slate-600 mx-4 my-1 flex items-center px-4 py-3 hover:bg-emerald-50 rounded-full transition-all hover:translate-x-1 duration-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-primary" data-icon="newspaper">newspaper</span>
+<span class="font-medium text-sm">Articles</span>
+</a>
+<a class="text-slate-600 mx-4 my-1 flex items-center px-4 py-3 hover:bg-emerald-50 rounded-full transition-all hover:translate-x-1 duration-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-primary" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-medium text-sm">Lottery Config</span>
+</a>
+<a class="text-slate-600 mx-4 my-1 flex items-center px-4 py-3 hover:bg-emerald-50 rounded-full transition-all hover:translate-x-1 duration-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-primary" data-icon="payments">payments</span>
+<span class="font-medium text-sm">Financials</span>
+</a>
+<a class="text-slate-600 mx-4 my-1 flex items-center px-4 py-3 hover:bg-emerald-50 rounded-full transition-all hover:translate-x-1 duration-300 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-primary" data-icon="settings">settings</span>
+<span class="font-medium text-sm">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<button class="w-full bg-primary-container text-white py-3 rounded-xl font-bold mb-6 flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span>Create New</span>
+</button>
+<a class="text-slate-500 mx-4 my-1 flex items-center px-4 py-2 hover:bg-emerald-50 rounded-full transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400" data-icon="help">help</span>
+                Help
+            </a>
+<a class="text-slate-500 mx-4 my-1 flex items-center px-4 py-2 hover:bg-red-50 hover:text-red-600 rounded-full transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3 text-red-400" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm h-16 flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold tracking-tight text-emerald-800 font-prompt">TH-LOTTO Premium Admin</h1>
+<div class="h-6 w-px bg-slate-200"></div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-emerald-500 w-64" placeholder="Search promotions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-emerald-50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-emerald-50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-3 ml-2 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 leading-none">Admin User</p>
+<p class="text-[10px] text-emerald-600 font-semibold uppercase tracking-wider">Super Admin</p>
+</div>
+<img alt="Admin Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-100" data-alt="professional headshot of a smiling business executive with short dark hair in a clean office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoGWDyW09nIZHzX0Lx1d3On1wPoIZ3i787KoHwMB9ivjG-dGujAmW0lj9sOC43F83CGWSGgXktg10U3EG7JuR_lnba7RKRJcIPyjJiFL3P5T_PqeuNCvxQHTcq0QEIszZxHawlck_wRLX7VCJLTva5n8A_njvqONzd1XmNqbLYCk2pwqVH5Tup2f3egBI6Sx3v4l8Lp_4StwVgMq3gsMoPzyiIbXjEThgCamPWzfi2Vel2nax8jbe0QuV82t3_LnDHaSWMPm-ozE70"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="pt-24 px-8 pb-12">
+<!-- Promotions Section -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="text-2xl font-black text-slate-900 font-prompt flex items-center gap-2">
+                            Promotions Management
+                            <span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded-full">12 Active</span>
+</h2>
+<p class="text-slate-500 text-sm mt-1">Configure user bonuses, deposit matching, and seasonal offers.</p>
+</div>
+<button class="bg-primary-container text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-emerald-100 flex items-center gap-2 hover:translate-y-[-2px] transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Add Promotion
+                    </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Promotion Card 1 -->
+<div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group border-b-4 border-b-tertiary">
+<div class="relative h-44 overflow-hidden">
+<img alt="Promo 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="luxury gold and emerald green celebratory background with sparkles and elegant light trails for premium promotion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiWCEPyzRwqWl2f97G3_dTlEFgxR7qtBlySXl7dtmsoGfIYvQEFPY1X7HbeM69vHtLGScf3D45PyGkGQNzciKkxphAsivDRcvATK8rAuNfJg4XaWN7REa6N4DR2ybtJClJUMHvPuxvv1BZFK95JGO3YjVoq-Q1xP8baDuAmxyEndFAZTdTe_sgzreIT4pSTEk0SEUrtWggTnfcY31BSDQM3GXhA4N9KUIaWzEf2zx3wQQgiSo75cAhD6mzrkRUUhyqoikgTfm5g118"/>
+<div class="absolute top-4 left-4 bg-tertiary-fixed text-on-tertiary-fixed font-bold px-3 py-1 rounded-full text-xs flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="stars" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                VIP EXCLUSIVE
+                            </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 font-prompt">Welcome Jackpot Booster</h3>
+<div class="flex items-center">
+<span class="text-xs font-semibold mr-2 text-slate-400">Active</span>
+<div class="w-10 h-5 bg-emerald-500 rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 my-4">
+<div class="bg-emerald-50 p-3 rounded-2xl">
+<p class="text-[10px] text-emerald-700 font-bold uppercase">Bonus Detail</p>
+<p class="text-xl font-black text-emerald-800">150% <span class="text-sm font-medium">Match</span></p>
+</div>
+<div class="bg-slate-50 p-3 rounded-2xl">
+<p class="text-[10px] text-slate-500 font-bold uppercase">Turnover</p>
+<p class="text-xl font-black text-slate-800">12x <span class="text-sm font-medium">Req.</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-slate-100">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">+4k</div>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Promotion Card 2 -->
+<div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="relative h-44 overflow-hidden">
+<img alt="Promo 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="abstract composition of floating emerald green coins and golden tickets on a soft white background with depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhR4Zz5yAzLHDtDc2fXk4jS_nmqoVFAlpXH33M-GYf7DAtRPqPI448sxpV48QADcCX8v-a3s_Gjme0mZ5Lx9jHGGW0GxEnrmdhEi1XyPvVfAMjAPO8uXLmdyN2YGNiPJtmIGoJ0F3oaXnixW-CvhfX5YTwQaI7hdrRiuIw9XOrPXZPPB4kE-cDLJ3InNrr-In7R6c1_nk9qj8Dv1ZPzSYIq_Xp-JbBJFjzj1BrnkEx6qtMA0AvFxnU1AbRa_Vw5rUjA1YFh6uN5IQU"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 font-prompt">Daily Cashback Reward</h3>
+<div class="flex items-center">
+<span class="text-xs font-semibold mr-2 text-slate-400">Active</span>
+<div class="w-10 h-5 bg-emerald-500 rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 my-4">
+<div class="bg-emerald-50 p-3 rounded-2xl">
+<p class="text-[10px] text-emerald-700 font-bold uppercase">Bonus Detail</p>
+<p class="text-xl font-black text-emerald-800">5% <span class="text-sm font-medium">Daily</span></p>
+</div>
+<div class="bg-slate-50 p-3 rounded-2xl">
+<p class="text-[10px] text-slate-500 font-bold uppercase">Turnover</p>
+<p class="text-xl font-black text-slate-800">1x <span class="text-sm font-medium">Req.</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-slate-100">
+<span class="text-xs text-slate-400 font-medium italic">Standard Promo</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Promotion Card 3 -->
+<div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+<div class="relative h-44 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+<img alt="Promo 3" class="w-full h-full object-cover" data-alt="modern minimalist illustration of a lottery wheel with green and white segments and soft shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBysBbL1N7SIF2M0_6AQwxp45ks6jQfO0GZMB7EmQ9RGOb93P4UAUcPt24MLSGdGjYkv28kPD0m_bqycGdsSLHCZAPSHSjRtNWQ0kXea2pPcXwKWNY6Ax1872bn48VKNe5b6sHaHLn47m-A3Jyskp04kD-SWl3q9hYD82hdEWfY8vv6Uj_DHN-EAnFF137hogZSdlSEP8vv_13bu3F2aViENuJUo2E41VP7PEkuv8L3gYrNh0t4aX00nsCrq67URma_H_MgxZBOLW2V"/>
+<div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-white text-slate-900 px-4 py-2 rounded-full font-bold text-sm">Paused</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 font-prompt">Mid-Week Special Drop</h3>
+<div class="flex items-center">
+<span class="text-xs font-semibold mr-2 text-slate-400">Inactive</span>
+<div class="w-10 h-5 bg-slate-200 rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 my-4 opacity-50">
+<div class="bg-emerald-50 p-3 rounded-2xl">
+<p class="text-[10px] text-emerald-700 font-bold uppercase">Bonus Detail</p>
+<p class="text-xl font-black text-emerald-800">$500 <span class="text-sm font-medium">Flat</span></p>
+</div>
+<div class="bg-slate-50 p-3 rounded-2xl">
+<p class="text-[10px] text-slate-500 font-bold uppercase">Turnover</p>
+<p class="text-xl font-black text-slate-800">5x <span class="text-sm font-medium">Req.</span></p>
+</div>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-slate-100">
+<span class="text-xs text-slate-400 font-medium">Ends Oct 24, 2023</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- News & Articles Section -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="text-2xl font-black text-slate-900 font-prompt">News &amp; Articles</h2>
+<p class="text-slate-500 text-sm mt-1">Manage blog posts, lottery announcements, and platform updates.</p>
+</div>
+<button class="border-2 border-primary text-primary px-6 py-2 rounded-full font-bold hover:bg-primary hover:text-white transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+                        Add Article
+                    </button>
+</div>
+<div class="bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-sm">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-100">
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Article Detail</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Category</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Published</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Stats</th>
+<th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-widest font-label">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Article Row 1 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img alt="Article 1" class="w-14 h-14 rounded-xl object-cover" data-alt="professional stock market chart on a screen with green upward trends and bokeh city lights in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJp92e9qiBX03b2a2absmmsIXcZ-seRjEmAKfERZfQ_9hUWswh7KemZ9039I9TM1rjyfdIOPUmuMXVqXNEZA-WQBb1nLS8SrzauTtG2wRWVFO4Rpq3ViUN6c3H8Wbme89i202Pv3u3oWl-K7PjiXFbyG2z1VxKQIjKn5h0H5lhX5UKd77u33jgSRiutgopxw1EN4FjawSCl54NX4me8LPkn5gf2mauhN43N8GU9e5-fj8R6VxeYMdiepU73jfyN7r4uDhFNVrSFpn2"/>
+<div>
+<p class="font-bold text-slate-900 line-clamp-1 group-hover:text-primary transition-colors">How to Maximize Your Winning Chances This October</p>
+<p class="text-xs text-slate-500">By Admin • 5 min read</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-[10px] font-black uppercase">Strategy</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm">
+<p class="text-slate-900 font-medium">Oct 12, 2023</p>
+<p class="text-[10px] text-slate-400">09:45 AM</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4 text-slate-400">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span class="text-xs font-bold">1.2k</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-xs font-bold">48</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Article Row 2 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img alt="Article 2" class="w-14 h-14 rounded-xl object-cover" data-alt="shiny golden trophy cup standing on a podium with stage lighting and emerald green background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX0mHTG2jFRbbNAyjC0Pbegt8yMnf842Ei5OcvSglyiK2ZFSenWRPMFN-KT8ZuNoTv3PmKblVexZSX4s-UJJKytkKgbkYAh9ysJkAfPfnPdM6TeUGEXetjQ5C-xFFgGkstL7Abf5WuEft4tFQvT_QHNm5mt4U7KikLGog3R9Uzn5ZdItTDOTdC_lSmbQsaI1v8sTuct-ZzWLDgDPcTEmqIIU2Ph3-BuqPz7VCF8CEvMLnvPQrv5rJjHj3Eqv1xxYpAUDhGhu92MN7G"/>
+<div>
+<p class="font-bold text-slate-900 line-clamp-1 group-hover:text-primary transition-colors">Announcement: New Premium VIP Tier Launching Next Week</p>
+<p class="text-xs text-slate-500">By System • 2 min read</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-[10px] font-black uppercase">Announcement</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm">
+<p class="text-slate-900 font-medium">Oct 10, 2023</p>
+<p class="text-[10px] text-slate-400">02:15 PM</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4 text-slate-400">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span class="text-xs font-bold">3.8k</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-xs font-bold">124</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Article Row 3 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img alt="Article 3" class="w-14 h-14 rounded-xl object-cover" data-alt="close up of digital tablet screen showing safe secure payment confirmation with emerald green checkmark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXIxfIzArQHqvNqrn6_MuRNvHH_Uc_ppVFgWKIDdEZ5JohcGQQMhKz7h2p7cXfk90KaPNE6ya-lwtZFD8WxJ_lAZ-oBe62sRVglx9fNz49QSMn0B5mBMXMgsbgFk9px8hAgQtYtXCSgHllbkpyKxWCCM5RX_TWYnzzFEZGj8Rz6HXHaPen3tl4JannCNI9gXhIWykZkiTj64UDTaMw10P7T_dx5dOZGoOEiG9kAPpCZdc4gVgcp3600QYrGtBCo1EOdLqIBCvNIXR0"/>
+<div>
+<p class="font-bold text-slate-900 line-clamp-1 group-hover:text-primary transition-colors">Security Update: Two-Factor Authentication now mandatory</p>
+<p class="text-xs text-slate-500">By Security Team • 3 min read</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-[10px] font-black uppercase">Security</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm">
+<p class="text-slate-900 font-medium">Oct 05, 2023</p>
+<p class="text-[10px] text-slate-400">11:00 AM</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4 text-slate-400">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span class="text-xs font-bold">856</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-xs font-bold">12</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 bg-slate-50/50 flex justify-between items-center border-t border-slate-100">
+<p class="text-xs font-bold text-slate-500">Showing 3 of 42 articles</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-white transition-all disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center bg-white text-emerald-700 font-bold text-xs shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-white transition-all font-bold text-xs">2</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-white transition-all font-bold text-xs">3</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-white transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

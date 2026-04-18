@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deposit Success - TH-LOTTO Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b981",
+                        "primary-dark": "#059669",
+                        "background": "#f8fafc",
+                    },
+                    fontFamily: {
+                        "sans": ["Prompt", "sans-serif"],
+                        "display": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem",
+                        "lg": "1.5rem",
+                        "xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .ios-bottom-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .success-glow {
+            box-shadow: 0 20px 50px -12px rgba(16, 185, 129, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-background font-display text-slate-800 antialiased overflow-x-hidden selection:bg-primary/20">
+<div class="relative flex min-h-screen flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 py-4">
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors active:bg-slate-200">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+<h2 class="text-xs font-bold tracking-widest uppercase text-slate-400">TH-LOTTO Premium</h2>
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors active:bg-slate-200">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col items-center px-6 pt-6 pb-12">
+<!-- Success Indicator Section -->
+<div class="flex flex-col items-center w-full max-w-sm mx-auto">
+<!-- Large Green Checkmark -->
+<div class="relative flex items-center justify-center mb-8">
+<div class="absolute size-40 rounded-full bg-primary/5 animate-pulse"></div>
+<div class="absolute size-32 rounded-full border-4 border-primary/10"></div>
+<div class="relative flex size-24 items-center justify-center rounded-full bg-primary text-white shadow-xl">
+<span class="material-symbols-outlined text-5xl font-bold" style="font-variation-settings: 'wght' 700">check</span>
+</div>
+</div>
+<!-- Headlines -->
+<div class="text-center space-y-2 mb-6">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900">เติมเงินสำเร็จ!</h1>
+<p class="text-slate-500 font-medium">รายการของคุณได้รับการยืนยันเรียบร้อยแล้ว</p>
+</div>
+<!-- Amount Display -->
+<div class="text-center mb-8">
+<div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">จำนวนเงิน</div>
+<span class="text-5xl font-bold text-primary tracking-tight">
+                    ฿500.00
+                </span>
+</div>
+<!-- Transaction Details Card -->
+<div class="w-full bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-slate-400 text-sm">เลขที่รายการ</span>
+<span class="font-semibold text-slate-700 text-sm">#TL-889234</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-400 text-sm">วันที่และเวลา</span>
+<span class="font-medium text-slate-700 text-sm">24 ต.ค. 2023, 14:20</span>
+</div>
+<div class="h-px w-full bg-slate-100"></div>
+<div class="flex justify-between items-center pt-1">
+<span class="text-slate-500 font-medium">ยอดเงินคงเหลือ</span>
+<span class="text-xl font-bold text-slate-900">฿1,500.00</span>
+</div>
+</div>
+</div>
+<!-- Spacer -->
+<div class="flex-1 min-h-[40px]"></div>
+<!-- Action Buttons -->
+<div class="w-full max-w-sm space-y-3 ios-bottom-safe">
+<button class="w-full rounded-2xl bg-primary py-4 text-lg font-bold text-white transition-all active:scale-[0.98] active:bg-primary-dark shadow-lg shadow-primary/20">
+<span class="flex items-center justify-center gap-2">
+                    แทงหวยเลย!
+                    <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</span>
+</button>
+<button class="w-full rounded-2xl bg-white border border-slate-200 py-4 text-lg font-bold text-slate-600 transition-all active:scale-[0.98] active:bg-slate-50">
+                กลับหน้าหลัก
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="flex justify-around items-center border-t border-slate-100 bg-white px-4 pb-8 pt-3 ios-bottom-safe shadow-[0_-1px_10px_rgba(0,0,0,0.02)]">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">confirmation_number</span>
+<span class="text-[10px] font-bold">แทงหวย</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-bold">โพย</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-[10px] font-bold">ผลรางวัล</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">โปรไฟล์</span>
+</a>
+</nav>
+</div>
+</body></html>

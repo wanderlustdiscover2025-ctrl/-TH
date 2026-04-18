@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Prompt:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff80",
+                        "accent-gold": "#ffd700",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0a0a0f",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "prompt": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-radial {
+            background: radial-gradient(circle at center, rgba(0, 255, 128, 0.15) 0%, rgba(10, 10, 15, 0) 70%);
+        }
+        .loading-ring {
+            border-top-color: #00ff80;
+            border-right-color: transparent;
+            border-bottom-color: #00ff80;
+            border-left-color: transparent;
+        }
+        /* Using standard tailwind for static representation as requested no JS/Animations */
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display antialiased overflow-hidden">
+<div class="relative flex h-screen w-full flex-col items-center justify-between bg-background-dark text-slate-100 overflow-hidden">
+<!-- Subtle Background Glow -->
+<div class="absolute inset-0 glow-radial pointer-events-none"></div>
+<!-- Top App Bar -->
+<div class="z-10 flex w-full items-center p-6 justify-between">
+<div class="text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-800/40 backdrop-blur-md">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</div>
+<h2 class="text-slate-100 text-sm font-bold tracking-[0.1em] uppercase flex-1 text-center pr-10">
+                TH-LOTTO <span class="text-primary">Premium</span>
+</h2>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex flex-col items-center justify-center flex-1 px-8">
+<!-- Custom Premium Loader -->
+<div class="relative flex items-center justify-center mb-12">
+<!-- Glowing Outer Ring -->
+<div class="size-48 rounded-full border-4 loading-ring shadow-[0_0_30px_rgba(0,255,128,0.3)] opacity-80"></div>
+<!-- Inner Gold Logo/Coin -->
+<div class="absolute size-24 bg-gradient-to-tr from-accent-gold via-yellow-200 to-accent-gold rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,215,0,0.2)]">
+<div class="size-20 rounded-full border-2 border-yellow-600/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-900 text-5xl font-bold">star</span>
+</div>
+</div>
+</div>
+<!-- Status Text -->
+<div class="text-center space-y-4">
+<h1 class="text-slate-100 text-3xl font-prompt font-semibold tracking-wide">
+                    กำลังดำเนินการ...
+                </h1>
+<p class="text-slate-400 font-prompt text-base max-w-[280px] leading-relaxed">
+                    กรุณารอซักครู่ ระบบกำลังตรวจสอบข้อมูลของคุณ
+                </p>
+</div>
+</div>
+<!-- Progress Metrics -->
+<div class="z-10 w-full max-w-sm px-8 pb-16">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between text-xs font-medium uppercase tracking-widest text-primary/80">
+<span>Verifying Identity</span>
+<span>75%</span>
+</div>
+<div class="h-1.5 w-full rounded-full bg-slate-800/50 overflow-hidden border border-slate-700/30">
+<div class="h-full w-3/4 rounded-full bg-gradient-to-r from-primary/40 to-primary shadow-[0_0_10px_rgba(0,255,128,0.5)]"></div>
+</div>
+<div class="flex justify-center gap-1 mt-2">
+<div class="size-1.5 rounded-full bg-primary animate-pulse"></div>
+<div class="size-1.5 rounded-full bg-primary/30"></div>
+<div class="size-1.5 rounded-full bg-primary/30"></div>
+</div>
+</div>
+</div>
+<!-- Image Placeholder (Hidden/Technical Requirement) -->
+<div class="hidden">
+<img alt="background" data-alt="Subtle dark background with neon green radial glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkwJhsBpGCfVym9iozjWEezelYCmOp3iB9klLYvjEP2jlVms4AghMS9kqZw62zYA0rlhgUC2H2MqnJiEmNPZ-0crgvOmQ3N0cMye2bmBs19gOaxfYle3S9S-0dGrfHuYpHrQaUZNga_Zd9mD6xlQwMeyORF4Puo3M_qsDEC9GLh2EtI5h5Q25Oyv86BJQP3czxhbNuexetXNNkCzB72wktB_nFxVrRPDPjEghDwkZhBp3j0NO5gcUMyU4IgCQtP0bJEpqgCEqe1g"/>
+</div>
+</div>
+</body></html>

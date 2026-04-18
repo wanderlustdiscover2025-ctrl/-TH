@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Dialog Showcase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06f980",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0a0a0f",
+                        "warning": "#fbbf24",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', 'Prompt', sans-serif;
+        }
+        .glass-card {
+            background: rgba(24, 53, 38, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</div>
+<h1 class="flex-1 text-center text-lg font-bold tracking-tight">TH-LOTTO Premium</h1>
+<div class="w-10 h-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="max-w-md mx-auto p-6 space-y-8">
+<div class="space-y-2">
+<h2 class="text-sm font-medium uppercase tracking-widest text-primary/70 px-2">Dialog Variants</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs px-2">Standardized UI components for premium experience</p>
+</div>
+<!-- 1. SUCCESS ALERT -->
+<section class="relative">
+<div class="absolute -top-3 left-6 z-10 bg-primary px-3 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-background-dark uppercase">Success Alert</span>
+</div>
+<div class="glass-card rounded-2xl p-8 relative overflow-hidden flex flex-col items-center text-center">
+<button class="absolute top-4 right-4 text-slate-400 hover:text-white">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+<div class="mb-6 bg-primary/20 p-4 rounded-full">
+<span class="material-symbols-outlined text-primary text-5xl leading-none">check_circle</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">ดำเนินการสำเร็จ</h3>
+<p class="text-slate-400 text-sm mb-8 leading-relaxed">การทำรายการของคุณเสร็จสมบูรณ์แล้ว<br/>ระบบได้บันทึกข้อมูลเรียบร้อย</p>
+<button class="w-full py-4 bg-primary text-background-dark font-bold rounded-xl hover:brightness-110 transition-all active:scale-[0.98]">
+                    ตกลง
+                </button>
+</div>
+</section>
+<!-- 2. WARNING CONFIRM -->
+<section class="relative">
+<div class="absolute -top-3 left-6 z-10 bg-warning px-3 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-background-dark uppercase">Warning Confirm</span>
+</div>
+<div class="glass-card rounded-2xl p-8 relative overflow-hidden flex flex-col items-center text-center">
+<button class="absolute top-4 right-4 text-slate-400 hover:text-white">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+<div class="mb-6 bg-warning/20 p-4 rounded-full">
+<span class="material-symbols-outlined text-warning text-5xl leading-none">warning</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">ยืนยันการถอนเงิน?</h3>
+<p class="text-slate-400 text-sm mb-8 leading-relaxed">คุณต้องการถอน <span class="text-white font-semibold">฿500</span> ใช่หรือไม่?<br/>โปรดตรวจสอบข้อมูลก่อนกดยืนยัน</p>
+<div class="flex gap-3 w-full">
+<button class="flex-1 py-4 border border-slate-600 text-slate-300 font-bold rounded-xl hover:bg-slate-800 transition-all">
+                        ยกเลิก
+                    </button>
+<button class="flex-1 py-4 bg-primary text-background-dark font-bold rounded-xl hover:brightness-110 transition-all active:scale-[0.98]">
+                        ยืนยัน
+                    </button>
+</div>
+</div>
+</section>
+<!-- 3. ERROR ALERT -->
+<section class="relative">
+<div class="absolute -top-3 left-6 z-10 bg-danger px-3 py-0.5 rounded-full text-white">
+<span class="text-[10px] font-bold uppercase">Error Alert</span>
+</div>
+<div class="glass-card rounded-2xl p-8 relative overflow-hidden flex flex-col items-center text-center">
+<button class="absolute top-4 right-4 text-slate-400 hover:text-white">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+<div class="mb-6 bg-danger/20 p-4 rounded-full">
+<span class="material-symbols-outlined text-danger text-5xl leading-none">cancel</span>
+</div>
+<h3 class="text-2xl font-bold text-danger mb-2">เกิดข้อผิดพลาด</h3>
+<p class="text-slate-400 text-sm mb-8 leading-relaxed">ไม่สามารถดำเนินการต่อได้ในขณะนี้<br/>กรุณาตรวจสอบการเชื่อมต่อของคุณ</p>
+<button class="w-full py-4 bg-danger text-white font-bold rounded-xl hover:brightness-110 transition-all active:scale-[0.98]">
+                    ลองใหม่
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#183526]/90 backdrop-blur-lg border-t border-primary/20 px-4 pb-6 pt-3">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary/60" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px] font-medium">โพยหวย</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary/60" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-[10px] font-medium">ผลรางวัล</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary/60" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">โปรไฟล์</span>
+</a>
+</div>
+</nav>
+</body></html>

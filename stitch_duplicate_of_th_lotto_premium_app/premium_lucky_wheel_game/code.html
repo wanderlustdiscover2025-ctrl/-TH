@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Lucky Wheel - TH-LOTTO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff88",
+                        "background-light": "#f5f8f7",
+                        "background-dark": "#0a0a0f",
+                        "gold": "#ffd700",
+                        "wheel-1": "#1a1a2e",
+                        "wheel-2": "#16213e",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .lucky-wheel-container {
+            perspective: 1000px;
+        }
+        .wheel-glow {
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.15);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        .gold-border {
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .star-particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+<!-- Star Particles Background Effect -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="star-particle w-1 h-1 top-10 left-10"></div>
+<div class="star-particle w-0.5 h-0.5 top-40 left-80"></div>
+<div class="star-particle w-1 h-1 top-60 left-20"></div>
+<div class="star-particle w-0.5 h-0.5 top-80 left-60"></div>
+<div class="star-particle w-1 h-1 top-20 right-20"></div>
+<div class="star-particle w-0.5 h-0.5 bottom-40 right-40"></div>
+</div>
+<!-- Header Navigation -->
+<header class="relative z-10 flex items-center justify-between p-6">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-xl font-extrabold tracking-tight text-white uppercase italic">TH-LOTTO <span class="text-primary">Premium</span></h1>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<p class="text-[10px] text-primary/80 font-bold uppercase tracking-widest">Live Mini-Game</p>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">info</span>
+</button>
+</header>
+<!-- Main Game Area -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 relative z-10">
+<!-- Lucky Wheel Section -->
+<div class="relative w-full max-w-[340px] aspect-square lucky-wheel-container mb-12">
+<!-- Neon Pointer -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 z-30 drop-shadow-[0_0_15px_rgba(0,255,136,0.8)]">
+<span class="material-symbols-outlined text-primary text-5xl rotate-180 leading-none">navigation</span>
+</div>
+<!-- The Wheel Itself (Static Representation) -->
+<div class="w-full h-full rounded-full border-8 border-slate-800 relative overflow-hidden wheel-glow ring-4 ring-gold/20 bg-slate-900">
+<!-- Wheel Segments (Generated with conic-gradient for visual representation) -->
+<div class="absolute inset-0 rounded-full border-[6px] border-gold/40" style="background: conic-gradient(
+                        from 0deg, 
+                        #1a1a2e 0deg 45deg, 
+                        #16213e 45deg 90deg, 
+                        #1a1a2e 90deg 135deg, 
+                        #16213e 135deg 180deg, 
+                        #1a1a2e 180deg 225deg, 
+                        #16213e 225deg 270deg, 
+                        #1a1a2e 270deg 315deg, 
+                        #16213e 315deg 360deg
+                     );">
+</div>
+<!-- Prize Text/Icons Overlay -->
+<div class="absolute inset-0 grid place-items-center">
+<!-- Rotating content container -->
+<div class="w-full h-full relative font-bold text-white text-sm">
+<!-- Segment Labels -->
+<div class="absolute top-8 left-1/2 -translate-x-1/2 rotate-0 text-gold drop-shadow-sm">฿5,000</div>
+<div class="absolute top-1/2 right-8 -translate-y-1/2 rotate-90">฿50</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 rotate-180 text-primary">FREE SPIN</div>
+<div class="absolute top-1/2 left-8 -translate-y-1/2 -rotate-90">฿100</div>
+<div class="absolute top-[22%] right-[22%] rotate-45 text-slate-400">TRY AGAIN</div>
+<div class="absolute bottom-[22%] right-[22%] rotate-[135deg]">฿500</div>
+<div class="absolute bottom-[22%] left-[22%] -rotate-[135deg]">฿10</div>
+<div class="absolute top-[22%] left-[22%] -rotate-45">฿250</div>
+</div>
+</div>
+<!-- Center Hub -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-slate-900 border-4 border-gold z-20 flex items-center justify-center shadow-2xl">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl font-bold">star</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Controls Section -->
+<div class="w-full flex flex-col items-center gap-6">
+<!-- Spin Counter Pill -->
+<div class="flex items-center gap-2 px-6 py-2 rounded-full bg-primary/10 border border-primary/30 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-lg">refresh</span>
+<span class="text-primary text-sm font-semibold tracking-wide">เหลือ 2 สิทธิ์วันนี้</span>
+</div>
+<!-- Big Spin Button -->
+<button class="group relative w-full max-w-[280px] h-20 rounded-full bg-primary flex items-center justify-center overflow-hidden shadow-[0_20px_40px_rgba(0,255,136,0.3)] hover:scale-105 active:scale-95 transition-all">
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+<span class="relative text-background-dark text-3xl font-black tracking-widest uppercase italic font-display">หมุน!</span>
+<!-- Shimmer effect -->
+<div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 group-hover:left-full transition-all duration-700"></div>
+</button>
+<!-- Secondary Action -->
+<button class="text-slate-400 text-sm font-medium hover:text-white transition-colors underline underline-offset-4 decoration-slate-700">
+                ซื้อสิทธิ์เพิ่ม (฿20/ครั้ง)
+            </button>
+</div>
+</main>
+<!-- History Section -->
+<section class="relative z-10 w-full px-6 py-8 mt-4 bg-gradient-to-t from-black/80 to-transparent">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-gold">history</span>
+                ประวัติรางวัลล่าสุด
+            </h3>
+<span class="text-xs text-slate-500 uppercase tracking-widest font-bold">5 รายการล่าสุด</span>
+</div>
+<div class="space-y-3">
+<!-- Prize Card 1 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between border-l-4 border-l-gold">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-gold">payments</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">คุณได้รับ ฿500</p>
+<p class="text-xs text-slate-500">เมื่อ 2 นาทีที่แล้ว</p>
+</div>
+</div>
+<div class="text-xs font-bold text-slate-400 bg-white/5 px-2 py-1 rounded">SUCCESS</div>
+</div>
+<!-- Prize Card 2 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between border-l-4 border-l-primary">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">redeem</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">Free Spin x1</p>
+<p class="text-xs text-slate-500">เมื่อ 15 นาทีที่แล้ว</p>
+</div>
+</div>
+<div class="text-xs font-bold text-slate-400 bg-white/5 px-2 py-1 rounded">CLAIMED</div>
+</div>
+<!-- Prize Card 3 (Minimal) -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between border-l-4 border-l-slate-600 opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">payments</span>
+</div>
+<div>
+<p class="text-white text-sm font-bold">คุณได้รับ ฿10</p>
+<p class="text-xs text-slate-500">เมื่อ 1 ชั่วโมงที่แล้ว</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation Component Wrapper -->
+<div class="sticky bottom-0 w-full">
+<div class="flex gap-2 border-t border-slate-800 bg-background-dark px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+<p class="text-xs font-medium leading-normal">หน้าแรก</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">confirmation_number</span>
+</div>
+<p class="text-xs font-medium leading-normal">ลอตเตอรี่</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">casino</span>
+</div>
+<p class="text-xs font-medium leading-normal">มินิเกม</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<p class="text-xs font-medium leading-normal">โปรไฟล์</p>
+</a>
+</div>
+</div>
+<!-- Celebration Overlay (Hidden by default) -->
+<div class="fixed inset-0 pointer-events-none z-50 opacity-0 bg-black/40 flex items-center justify-center">
+<!-- Confetti visualization -->
+<div class="absolute inset-0 overflow-hidden">
+<!-- Abstract background representation of confetti -->
+<div class="absolute top-1/4 left-1/4 w-4 h-4 bg-primary rotate-45 rounded-sm"></div>
+<div class="absolute top-1/3 right-1/4 w-3 h-3 bg-gold rotate-12 rounded-sm"></div>
+<div class="absolute top-1/2 left-1/3 w-5 h-5 bg-white -rotate-12 rounded-sm opacity-50"></div>
+</div>
+<div class="text-center p-8 glass-card rounded-3xl border-2 border-gold scale-50">
+<span class="material-symbols-outlined text-gold text-7xl mb-4">workspace_premium</span>
+<h2 class="text-3xl font-black text-white mb-2">ยินดีด้วย!</h2>
+<p class="text-slate-300">คุณได้รับรางวัลใหญ่ ฿5,000</p>
+</div>
+</div>
+</body></html>

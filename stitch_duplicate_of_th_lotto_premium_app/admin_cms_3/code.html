@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TH-LOTTO Premium Admin - Homepage Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#dec800",
+              "surface-tint": "#006e1d",
+              "surface-dim": "#d9dadb",
+              "on-tertiary-fixed": "#201c00",
+              "secondary": "#006e1d",
+              "on-secondary-fixed": "#002204",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary": "#ffffff",
+              "on-background": "#191c1d",
+              "on-secondary-fixed-variant": "#005314",
+              "on-error-container": "#93000a",
+              "surface-variant": "#e1e3e4",
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#fce42b",
+              "tertiary": "#6a5f00",
+              "outline": "#6f7a6c",
+              "on-surface": "#191c1d",
+              "surface-container-highest": "#e1e3e4",
+              "primary": "#00631a",
+              "primary-container": "#1a7e2a",
+              "secondary-container": "#97f994",
+              "on-tertiary-fixed-variant": "#504700",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#f0f1f2",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#7cdc7b",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#484000",
+              "secondary-fixed-dim": "#7cdc7b",
+              "on-secondary-container": "#097522",
+              "primary-fixed-dim": "#7cdc7b",
+              "outline-variant": "#bfcab9",
+              "secondary-fixed": "#97f994",
+              "tertiary-container": "#c0ac00",
+              "on-primary-fixed-variant": "#005314",
+              "on-primary-fixed": "#002204",
+              "surface": "#f8f9fa",
+              "background": "#f8f9fa",
+              "surface-container-high": "#e7e8e9",
+              "on-surface-variant": "#3f4a3d",
+              "surface-container": "#edeeef",
+              "error": "#ba1a1a",
+              "surface-bright": "#f8f9fa",
+              "on-primary-container": "#c6ffbf",
+              "primary-fixed": "#97f994",
+              "inverse-surface": "#2e3132"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "Prompt"],
+              "body": ["Manrope", "Prompt"],
+              "label": ["Inter", "Prompt"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', 'Prompt', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- NavigationDrawer (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col pt-4 bg-slate-50 dark:bg-slate-950 h-screen w-72 border-r rounded-none border-r border-slate-200 dark:border-slate-800 hidden md:flex">
+<div class="px-6 mb-8">
+<h1 class="text-emerald-800 dark:text-emerald-400 font-bold text-xl tracking-tight">TH-LOTTO Premium</h1>
+<p class="text-xs text-slate-500 font-medium">Enterprise CMS v2.4</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 cursor-pointer transition-transform active:translate-x-1 flex items-center px-4 py-3 gap-3 font-['Manrope'] text-sm font-semibold">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full mx-2 my-1 cursor-pointer transition-transform active:translate-x-1 flex items-center px-4 py-3 gap-3 font-['Manrope'] text-sm font-semibold">
+<span class="material-symbols-outlined">layers</span>
+<span>Content CMS</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 cursor-pointer transition-transform active:translate-x-1 flex items-center px-4 py-3 gap-3 font-['Manrope'] text-sm font-semibold">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span>Lottery Config</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 cursor-pointer transition-transform active:translate-x-1 flex items-center px-4 py-3 gap-3 font-['Manrope'] text-sm font-semibold">
+<span class="material-symbols-outlined">account_balance</span>
+<span>Financials</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 cursor-pointer transition-transform active:translate-x-1 flex items-center px-4 py-3 gap-3 font-['Manrope'] text-sm font-semibold">
+<span class="material-symbols-outlined">tune</span>
+<span>System Settings</span>
+</div>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">AD</div>
+<div>
+<p class="text-sm font-bold text-slate-900">System Administrator</p>
+<p class="text-xs text-emerald-600">Premium Access</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 min-h-screen flex flex-col">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center px-6 h-16 w-full sticky top-0 z-50 bg-white dark:bg-slate-900 shadow-sm dark:shadow-none border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-slate-600">menu</span>
+<h2 class="font-['Manrope'] font-bold text-slate-900 dark:text-slate-50 text-lg">จัดการเนื้อหาหน้าหลัก</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex gap-6 mr-4">
+<span class="text-emerald-700 dark:text-emerald-400 font-bold border-b-2 border-emerald-600 cursor-pointer py-5">หน้าหลัก</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-emerald-600 cursor-pointer py-5 transition-colors">ข่าวสาร</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-emerald-600 cursor-pointer py-5 transition-colors">โปรโมชั่น</span>
+</div>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-emerald-100">
+<img alt="Profile" data-alt="professional headshot of a smiling administrator with a clean studio background and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQvFydsIeo0Spl08X9hXCUR-ABK3A3mpfCkGt_shnMZpc_9NATD8JivmH-IV6WmyIILMhW7yYgibusoErTq9iMoBr_HrvvXlzrlKvNaDr1pIJLrTwIMGNsphNgvWW14USV6-yt8X6tQmg3ky5KUGbcqqiSIilpMDoMGFsgdbNqGc_akXAwG4yK6_hJARiz9JcgNhJmdL3TuElkE39C6O2hhSLpD2N3_G2g7n1WPnD9-gl-2-DdT54qPVYWqtNms6x7JVO0qgLz97Xl"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-6 md:p-8 max-w-7xl mx-auto w-full space-y-8">
+<!-- Section 1: Banner Management -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-1">1. จัดการแบนเนอร์ (Banner Sliders)</h3>
+<p class="text-slate-500 text-sm">จัดการรูปภาพสไลด์โชว์ที่แสดงด้านบนสุดของเว็บไซต์</p>
+</div>
+<button class="bg-primary-container text-white px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                        เพิ่มแบนเนอร์ใหม่
+                    </button>
+</div>
+<!-- Bento Style Banner Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Banner Item 1 -->
+<div class="group relative bg-white rounded-lg overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="aspect-video relative">
+<img class="w-full h-full object-cover" data-alt="vibrant emerald green abstract background with golden particles and glowing lottery ticket elements in ultra premium style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI_UGz2L_Tns24zKG0h0eHOiZx7JkIhCvAKUVjvzFdJIvANYc9GLbLfXg5fjpgMRVsHrYbG3nG1yIZJTR2hmTIo64Krt0gn34rEjjXkJ--n94KAeeJ1RZxdP0vJd1VfyboGNkwzbKExOLYMa6kwvuK_ZhAXyemczHAzzz8XCW71gmMZhW7bN13nQD0YDAg_ujRUrYilMoNNW6qSZCxHZfECmtguv0LgFlluhy33AHjFhG444a7LpWfIvYGLkXy4_qvo0SkxY25Jvn4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<div class="flex gap-2 w-full">
+<button class="flex-1 bg-white/20 backdrop-blur-md text-white py-2 rounded-full font-bold text-xs hover:bg-white/40 transition-colors">แก้ไข</button>
+<button class="flex-1 bg-error/80 backdrop-blur-md text-white py-2 rounded-full font-bold text-xs hover:bg-error transition-colors">ลบ</button>
+</div>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Active</span>
+<span class="text-slate-400 text-xs font-medium">ID: BN-001</span>
+</div>
+<h4 class="font-bold text-slate-800">แคมเปญ: เศรษฐีใหม่ป้ายแดง</h4>
+<p class="text-xs text-slate-500 mt-1 italic">ลิงก์: /promotion/new-rich</p>
+</div>
+</div>
+<!-- Banner Item 2 -->
+<div class="group relative bg-white rounded-lg overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="aspect-video relative">
+<img class="w-full h-full object-cover" data-alt="luxurious gold and green silk texture flowing elegantly with soft studio lighting and deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDThmLxHA-1dpdeNA54fQX5BtvlnfAqBPAPuJj-amUFn4ioWZgrcxvl4THQs2u5gohuwvdx3TGDLiePClwc_hqNLqctyohXqRUvbPZ0AukUmn0RVPUEQPqn_YHP6PrD_RGnFyO_jHH_9yhQWd8XY4Y58KUXfT5kthRF4-1xA5Hv0VLsof9Kh8veSotu6MIOCWA_yO0I6ICsPwJfHX6D6olNGJK2oNDbLzq7btpodnbvmsUHtnj5vVatWeBlqcLQT847XRHhvuLbtt62"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<div class="flex gap-2 w-full">
+<button class="flex-1 bg-white/20 backdrop-blur-md text-white py-2 rounded-full font-bold text-xs hover:bg-white/40 transition-colors">แก้ไข</button>
+<button class="flex-1 bg-error/80 backdrop-blur-md text-white py-2 rounded-full font-bold text-xs hover:bg-error transition-colors">ลบ</button>
+</div>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Active</span>
+<span class="text-slate-400 text-xs font-medium">ID: BN-002</span>
+</div>
+<h4 class="font-bold text-slate-800">ลุ้นโชคใหญ่ ประจำเดือน</h4>
+<p class="text-xs text-slate-500 mt-1 italic">ลิงก์: /lotto/monthly-draw</p>
+</div>
+</div>
+<!-- Add New Placeholder -->
+<div class="border-2 border-dashed border-slate-200 rounded-lg flex flex-col items-center justify-center p-8 bg-slate-50/50 hover:bg-emerald-50/30 transition-colors cursor-pointer min-h-[220px]">
+<div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-emerald-600 mb-3">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<p class="font-bold text-slate-600">เพิ่มสไลด์ใหม่</p>
+<p class="text-xs text-slate-400">ขนาดแนะนำ: 1920x600px</p>
+</div>
+</div>
+</section>
+<!-- Section 2: Marquee Text -->
+<section class="bg-white rounded-lg border border-slate-100 shadow-sm p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-slate-900 tracking-tight">2. ข้อความประกาศ (Marquee Text)</h3>
+<p class="text-slate-500 text-xs">ตัวอักษรวิ่งด้านบนของหน้าจอสำหรับแจ้งข่าวสารเร่งด่วน</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-slate-600 ml-1 uppercase tracking-wider">เนื้อหาประกาศ</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg p-4 font-body text-slate-800 focus:ring-2 focus:ring-emerald-500/20 transition-all min-h-[100px]" placeholder="ใส่ข้อความประกาศที่นี่...">แจ้งปรับปรุงระบบประจำสัปดาห์ ในวันเสาร์ที่ 15 ต.ค. นี้ เวลา 02:00 - 04:00 น. ขออภัยในความไม่สะดวกค่ะ | ยินดีกับผู้ถูกรางวัลที่ 1 งวดวันที่ 1 ต.ค. รับเงินรางวัลรวม 60 ล้านบาท!</textarea>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-slate-500">ความเร็ว:</span>
+<select class="bg-surface-container border-none rounded-full text-xs font-bold py-1 px-4 focus:ring-0">
+<option>ช้า</option>
+<option selected="">ปกติ</option>
+<option>เร็ว</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-slate-500">สีข้อความ:</span>
+<div class="w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow-sm cursor-pointer"></div>
+<div class="w-6 h-6 rounded-full bg-emerald-600 border-2 border-white shadow-sm cursor-pointer"></div>
+<div class="w-6 h-6 rounded-full bg-amber-500 border-2 border-white shadow-sm cursor-pointer"></div>
+</div>
+</div>
+<button class="bg-secondary text-white px-8 py-2 rounded-full font-bold hover:bg-emerald-800 transition-colors shadow-sm">
+                            บันทึกประกาศ
+                        </button>
+</div>
+</div>
+</section>
+<!-- Section 3: Welcome Popup Modal -->
+<section class="bg-white rounded-lg border border-slate-100 shadow-sm p-6 overflow-hidden relative">
+<!-- Decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -mr-16 -mt-16 -z-0"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+<span class="material-symbols-outlined">notification_important</span>
+</div>
+<div>
+<h3 class="text-xl font-extrabold text-slate-900 tracking-tight">3. ป๊อปอัพต้อนรับ (Welcome Popup)</h3>
+<p class="text-slate-500 text-xs">แสดงหน้าต่างแจ้งเตือนเมื่อลูกค้าเข้าสู่เว็บไซต์ครั้งแรก</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-full border border-slate-100">
+<span class="text-xs font-bold text-slate-500 uppercase">สถานะ</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+</label>
+<span class="text-xs font-bold text-emerald-600 uppercase">เปิดใช้งาน</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Editor Side -->
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-600 ml-1">หัวข้อป๊อปอัพ (Title)</label>
+<input class="w-full bg-surface border-slate-200 rounded-lg p-3 font-body text-slate-800 focus:ring-emerald-500/20" type="text" value="ยินดีต้อนรับสู่ TH-LOTTO Premium"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-600 ml-1">รายละเอียด (Body Content)</label>
+<textarea class="w-full bg-surface border-slate-200 rounded-lg p-3 font-body text-slate-800 focus:ring-emerald-500/20 min-h-[120px]">สมัครสมาชิกวันนี้ รับโบนัสฟรีทันที 50 บาท! พร้อมลุ้นรับรางวัลใหญ่กับเราได้ตลอด 24 ชั่วโมง ระบบฝาก-ถอน อัตโนมัติ รวดเร็ว ทันใจ</textarea>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 space-y-2">
+<label class="text-xs font-bold text-slate-600 ml-1">ข้อความบนปุ่ม</label>
+<input class="w-full bg-surface border-slate-200 rounded-lg p-3 font-body text-slate-800 focus:ring-emerald-500/20" type="text" value="รับโบนัสตอนนี้"/>
+</div>
+<div class="w-24 space-y-2">
+<label class="text-xs font-bold text-slate-600 ml-1">สีปุ่ม</label>
+<input class="w-full h-[46px] p-1 bg-surface border border-slate-200 rounded-lg cursor-pointer" type="color" value="#1A7E2A"/>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-4 rounded-xl font-bold mt-4 hover:shadow-lg transition-all active:scale-[0.98]">
+                                บันทึกการตั้งค่าป๊อปอัพ
+                            </button>
+</div>
+<!-- Preview Side -->
+<div class="bg-slate-50 rounded-2xl border border-slate-200 p-8 flex flex-col items-center justify-center relative min-h-[400px]">
+<span class="absolute top-4 left-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Preview Mode</span>
+<!-- Mockup Modal Content -->
+<div class="bg-white rounded-lg shadow-2xl max-w-sm w-full overflow-hidden border border-slate-100">
+<div class="h-32 relative">
+<img class="w-full h-full object-cover" data-alt="close up of gold coins falling onto a pile of money with soft bokeh light and luxury atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPd_JjX2JwzCFAPfhoe_mxuX0xaF2qk4L-P9Ses6k9KoWHqtYhc17pLZq2R1uVd2wLp4fMgxOWnp8A73MYvxtqorX_ChwA0WMi4qCocl039aRsk5zkPIderFmW5dbTTM_A1R6c2AKnShCMaxmZ4AseNTZA9fLSsMyMmlIMSCGEfM2_dadS-y0xnEwV0X2i3jQMXeF5vFR2rvwpYlH2GnWFSTQSgiPRoCyedy-Z79dvRXtPoZ8K3Kaw-wfISoxN24QTlvKPXspYFc8O"/>
+<div class="absolute inset-0 bg-emerald-900/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+</div>
+</div>
+<div class="p-6 text-center">
+<h4 class="text-xl font-extrabold text-slate-800 mb-2">ยินดีต้อนรับสู่ TH-LOTTO</h4>
+<p class="text-slate-500 text-sm leading-relaxed mb-6">สมัครสมาชิกวันนี้ รับโบนัสฟรีทันที 50 บาท! พร้อมลุ้นรับรางวัลใหญ่กับเรา</p>
+<button class="w-full bg-primary-container text-white py-3 rounded-full font-bold shadow-md">
+                                        รับโบนัสตอนนี้
+                                    </button>
+<button class="mt-4 text-slate-400 text-xs underline decoration-slate-200">ปิดหน้าต่างนี้</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Filler -->
+<footer class="mt-auto py-8 text-center text-slate-400 text-xs font-medium">
+            © 2024 TH-LOTTO Premium CMS. All Rights Reserved.
+        </footer>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col items-center justify-center text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/50 rounded-2xl px-3 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-emerald-500 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Reports</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-emerald-500 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Users</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-emerald-500 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Alerts</span>
+</div>
+</nav>
+</main>
+</body></html>

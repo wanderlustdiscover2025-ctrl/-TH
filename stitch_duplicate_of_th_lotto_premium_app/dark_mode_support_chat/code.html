@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Support Chat - TH-LOTTO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00C853",
+                        "background-light": "#F8FAFC",
+                        "chat-bubble-agent": "#FFFFFF",
+                        "chat-bubble-user": "#00C853",
+                        "premium-gold": "#B8860B"
+                    },
+                    fontFamily: {
+                        "thai": ["Prompt", "sans-serif"],
+                        "sans": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glossy-green {
+            background: linear-gradient(135deg, #00C853 0%, #009624 100%);
+            box-shadow: 0 4px 12px rgba(0, 200, 83, 0.2);
+        }
+        .agent-bubble-shadow {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .status-pulse {
+            position: relative;
+        }
+        .status-pulse::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #00C853;
+            border-radius: 50%;
+            top: 2px;
+            right: 0;
+            border: 2px solid #ffffff;
+        }
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background: #94a3b8;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 1px;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0px;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-800 min-h-screen flex flex-col max-w-md mx-auto overflow-hidden border-x border-slate-200">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<div class="relative status-pulse">
+<div class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Male support agent profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvyblTuCYPr4C17gz7o9fYbBhInYlNhDOaXfVe-tSx8sogqw_vZwTZ_Vr9ortQx6oc8vbHalgfr9qCGzhnIO7V2lSJR9yd5iNipy7FdWg0fCQ_pZfQBaNPog_Pb_B2OS-hKiFgImyHlcxHPLzx8eY9ze18GiljzTu2_8elt8_pQDDnEWwt0bvW2xfKz_CNs2UKjld-1U1bjOfU9rhGokmN6zj9YQkws96NXB_E-SqZpH2XdTee0oXY6C9SJBQl-kCiTzYNIzZN9A"/>
+</div>
+</div>
+<div>
+<h1 class="font-thai font-bold text-base leading-tight">ฝ่ายสนับสนุนระดับพรีเมียม</h1>
+<p class="text-[10px] text-primary font-bold tracking-wider uppercase">กำลังออนไลน์</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-50 border border-slate-100 text-slate-600 hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">call</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-50 border border-slate-100 text-slate-600 hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Stream -->
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 custom-scrollbar bg-background-light">
+<!-- Timestamp -->
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-slate-200/50 rounded-full text-[11px] font-medium text-slate-500 tracking-wide uppercase">
+            วันนี้ 14:30
+        </span>
+</div>
+<!-- Agent Message -->
+<div class="flex items-end gap-3 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-white flex-shrink-0 border border-slate-200 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Small support agent icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOPMA2jHAJ7cxukXj3ymGz8K8BhJTIgeeyXqjmIQgrkxwncxw0SUH2O1iSZsPHRwLfunXh-P4_l_67G2O2e3hZ7-wyzSFgry3q8DuH5ADBOr-4XZxavXZahXVVuqmXRP0-OxDAy8DhbD88c6es0kyTo26K5KrKPdFfs3JUCAKC9ppKf3v0mDwmhWPAO6th1-y3yE5wuFXL9bb8BEr2pA1ocicS7qNZ7g2vDAO2xJzxmMTCtVmM4vGwtgKBMziBCFyX4L1ueTCnRg"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<p class="text-[11px] text-slate-400 font-medium ml-1">คุณสมชาย (ฝ่ายสนับสนุน)</p>
+<div class="bg-chat-bubble-agent agent-bubble-shadow border border-slate-100 px-4 py-3 rounded-2xl rounded-bl-none">
+<p class="text-[14px] font-thai leading-relaxed text-slate-700">
+                    สวัสดีครับ ยินดีต้อนรับสู่ TH-LOTTO Premium มีอะไรให้เจ้าหน้าที่ดูแลเป็นพิเศษไหมครับ?
+                </p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end gap-1.5 ml-auto max-w-[85%]">
+<p class="text-[11px] text-slate-400 font-medium mr-1">คุณ</p>
+<div class="glossy-green px-5 py-3 rounded-2xl rounded-br-none">
+<p class="text-[14px] font-thai font-medium leading-relaxed text-white">
+                สอบถามเรื่องการถอนรางวัลครับ ผมเพิ่งถูกรางวัลเมื่อเช้า
+            </p>
+</div>
+</div>
+<!-- Agent Message -->
+<div class="flex items-end gap-3 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-white flex-shrink-0 border border-slate-200 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Small support agent icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQbDSChFA4dadHfrTebCCzbYMvGDIycjOyfK05vtj3vdVPxaFV3Ffz6eumoYey0CwhTiFkaSRy6g9r2z3-4FGmY7BJ4nw8xON9EZIeLAcgFAc1jX7VL1l47o25S5eDgpdJJWLQubipx3Qnlsc6JmQUuuoB3ZMIjaethdlVlPtqnlWMBh02O7R9Alb3RBvX61BSh6st7Xkpo_8a1J4bk7Ta3AsTsZ9ufcr1RwCrP3xnDT4tumynjTozPnV4nN5l74GPHH9qE7XT_Q"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<p class="text-[11px] text-slate-400 font-medium ml-1">คุณสมชาย (ฝ่ายสนับสนุน)</p>
+<div class="bg-chat-bubble-agent agent-bubble-shadow border border-slate-100 px-4 py-3 rounded-2xl rounded-bl-none">
+<p class="text-[14px] font-thai leading-relaxed text-slate-700">
+                    ขอแสดงความยินดีด้วยนะครับ! สำหรับการถอนรางวัลพรีเมียม คุณสามารถไปที่เมนู <span class="font-bold text-primary">"กระเป๋าตังค์"</span> และกด <span class="font-bold text-primary">"ถอนเงิน"</span> ได้ทันทีครับ ระบบจะดำเนินการให้ภายใน 5 นาทีครับ
+                </p>
+</div>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-center gap-2 px-2">
+<div class="flex gap-1 py-2 px-3 bg-white border border-slate-100 rounded-full items-center shadow-sm">
+<span class="typing-dot"></span>
+<span class="typing-dot"></span>
+<span class="typing-dot"></span>
+<span class="text-[10px] text-slate-400 font-medium ml-1 font-thai">เจ้าหน้าที่กำลังพิมพ์...</span>
+</div>
+</div>
+</main>
+<!-- Bottom Actions & Input -->
+<section class="bg-white border-t border-slate-100 pb-8 pt-4 px-4 space-y-4 shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
+<!-- Quick Reply Chips -->
+<div class="flex gap-2 overflow-x-auto pb-1 custom-scrollbar no-scrollbar">
+<button class="flex-shrink-0 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[13px] font-thai font-medium hover:bg-primary hover:text-white transition-all">
+            ปัญหาการฝากเงิน
+        </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[13px] font-thai font-medium hover:bg-primary hover:text-white transition-all">
+            สอบถามการรับรางวัล
+        </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[13px] font-thai font-medium hover:bg-primary hover:text-white transition-all">
+            ติดต่อเจ้าหน้าที่พรีเมียม
+        </button>
+</div>
+<!-- Input Bar -->
+<div class="flex items-center gap-3">
+<button class="w-12 h-12 rounded-full flex items-center justify-center bg-slate-50 text-slate-400 hover:text-primary border border-slate-100 transition-colors">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-slate-50 border border-slate-200 rounded-full py-3.5 px-6 text-[14px] font-thai focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" placeholder="พิมพ์ข้อความของคุณ..." type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex gap-2">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">sentiment_satisfied</span>
+</button>
+</div>
+</div>
+<button class="w-12 h-12 glossy-green rounded-full flex items-center justify-center text-white shadow-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl font-bold">send</span>
+</button>
+</div>
+</section>
+<!-- iOS Indicator -->
+<div class="bg-white pb-2 flex justify-center">
+<div class="w-32 h-1.5 bg-slate-200 rounded-full"></div>
+</div>
+<!-- Bottom Nav -->
+<nav class="flex gap-2 border-t border-slate-100 bg-white px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-[1]">chat_bubble</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                        "success": "#22c55e",
+                        "warning": "#eab308",
+                        "info": "#3b82f6",
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-white dark:bg-background-dark shadow-xl overflow-x-hidden">
+<!-- Header -->
+<div class="sticky top-0 z-10 flex items-center bg-white dark:bg-background-dark border-b border-slate-100 dark:border-slate-800 p-4 justify-between">
+<button class="text-slate-900 dark:text-slate-100 flex size-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">การแจ้งเตือน</h2>
+</div>
+<!-- Filter Tabs -->
+<div class="bg-white dark:bg-background-dark border-b border-slate-100 dark:border-slate-800">
+<div class="flex px-4 overflow-x-auto no-scrollbar gap-6">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-3 pt-4 whitespace-nowrap" href="#">
+<p class="text-sm font-semibold">ทั้งหมด</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 whitespace-nowrap" href="#">
+<p class="text-sm font-medium">เดิมพัน</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 whitespace-nowrap" href="#">
+<p class="text-sm font-medium">รางวัล</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-4 whitespace-nowrap" href="#">
+<p class="text-sm font-medium">ธุรกรรม</p>
+</a>
+</div>
+</div>
+<!-- Notification List -->
+<div class="flex-1 overflow-y-auto">
+<!-- Section: Today -->
+<div class="px-4 py-3 bg-slate-50 dark:bg-slate-900/50">
+<h3 class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">วันนี้</h3>
+</div>
+<!-- Item: Bet Success (Green) -->
+<div class="flex items-start gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<div class="flex items-center justify-center rounded-xl bg-success/10 text-success shrink-0 size-12">
+<span class="material-symbols-outlined !text-[28px]">check_circle</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">ส่งโพยสำเร็จ</p>
+<p class="text-slate-400 text-xs font-normal">10:30</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">คุณได้ทำการเดิมพันลอตเตอรี่ งวดวันที่ 1 มิ.ย. 2567 เรียบร้อยแล้ว ขอให้คุณโชคดี</p>
+</div>
+</div>
+<!-- Item: Winner (Yellow) -->
+<div class="flex items-start gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-800 bg-primary/5 hover:bg-primary/10 transition-colors">
+<div class="flex items-center justify-center rounded-xl bg-warning/10 text-warning shrink-0 size-12">
+<span class="material-symbols-outlined !text-[28px] material-symbols-fill">military_tech</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">ยินดีด้วย! คุณถูกรางวัล</p>
+<p class="text-slate-400 text-xs font-normal">09:15</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">คุณถูกรางวัลเลขท้าย 2 ตัว งวดวันที่ 16 พ.ค. 2567 จำนวน 2,000 บาท ได้รับเครดิตแล้ว</p>
+</div>
+<div class="size-2 bg-primary rounded-full mt-2"></div>
+</div>
+<!-- Item: Transaction (Blue) -->
+<div class="flex items-start gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<div class="flex items-center justify-center rounded-xl bg-info/10 text-info shrink-0 size-12">
+<span class="material-symbols-outlined !text-[28px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">ฝากเงินสำเร็จ</p>
+<p class="text-slate-400 text-xs font-normal">08:00</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">เติมเครดิตจำนวน 5,000.00 บาท เรียบร้อยแล้ว ยอดเงินคงเหลือของคุณคือ 7,240.00 บาท</p>
+</div>
+</div>
+<!-- Section: Yesterday -->
+<div class="px-4 py-3 bg-slate-50 dark:bg-slate-900/50">
+<h3 class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">เมื่อวาน</h3>
+</div>
+<!-- Item: Transaction (Blue) -->
+<div class="flex items-start gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<div class="flex items-center justify-center rounded-xl bg-info/10 text-info shrink-0 size-12">
+<span class="material-symbols-outlined !text-[28px]">payments</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">ถอนเงินสำเร็จ</p>
+<p class="text-slate-400 text-xs font-normal">14:20</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">การถอนเงินจำนวน 1,500.00 บาท ไปยังธนาคารกสิกรไทยดำเนินการเรียบร้อยแล้ว</p>
+</div>
+</div>
+<!-- Item: Bet Success (Green) -->
+<div class="flex items-start gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<div class="flex items-center justify-center rounded-xl bg-success/10 text-success shrink-0 size-12">
+<span class="material-symbols-outlined !text-[28px]">description</span>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold">ยืนยันการรับโพย</p>
+<p class="text-slate-400 text-xs font-normal">12:10</p>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">ระบบได้รับโพยหวยลาวพัฒนาของคุณแล้ว รอผลการออกรางวัลเวลา 20:00 น.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="sticky bottom-0 z-10 bg-white dark:bg-background-dark border-t border-slate-100 dark:border-slate-800 px-4 pb-6 pt-2">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-medium leading-normal">หน้าหลัก</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<p class="text-[10px] font-medium leading-normal">โพยหวย</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">trophy</span>
+<p class="text-[10px] font-medium leading-normal">ผลรางวัล</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined material-symbols-fill">notifications</span>
+<p class="text-[10px] font-medium leading-normal">แจ้งเตือน</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-medium leading-normal">โปรไฟล์</p>
+</a>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QR Payment Screen - Light Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00b362", // Slightly darker green for light mode accessibility
+                        "background-light": "#ffffff",
+                        "surface-light": "#f8fafc",
+                        "accent-light": "#f1f5f9",
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "Manrope", "sans-serif"],
+                        "sans": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .qr-scanner-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00b362, transparent);
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .soft-shadow {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 min-h-screen flex flex-col max-w-md mx-auto overflow-x-hidden border-x border-slate-100">
+<!-- Header Section -->
+<header class="flex items-center justify-between px-6 py-5 sticky top-0 bg-white/90 backdrop-blur-md z-50 border-b border-slate-50">
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-slate-700">chevron_left</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight text-slate-800">สแกน QR ชำระเงิน</h1>
+<div class="size-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 px-6 pb-24 flex flex-col items-center">
+<!-- App Branding -->
+<div class="mt-6 mb-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/10">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[11px] uppercase font-bold tracking-widest text-primary">TH-LOTTO Premium</span>
+</div>
+<!-- Amount Display -->
+<div class="text-center mb-8">
+<p class="text-slate-500 text-sm mb-1 font-medium">ยอดชำระทั้งหมด</p>
+<h2 class="text-5xl font-extrabold text-slate-900 tracking-tight">฿500.00</h2>
+</div>
+<!-- QR Code Container -->
+<div class="relative w-full max-w-[280px] aspect-square mb-8 p-4 rounded-3xl bg-white soft-shadow border border-slate-100">
+<div class="relative w-full h-full bg-white rounded-xl flex items-center justify-center overflow-hidden">
+<!-- QR Code Placeholder -->
+<img alt="Payment QR Code" class="w-full h-auto" data-alt="A large square QR code for payment processing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHyISYuH7NYV4tQh1ytuAEvEFoofcZrY3YpEfXbWQtkn-BSzA-J0qE4AiwJ44Qcl_PgDbGoK1ycozUAVdF8UCf7yDQQ21pPxI1UGfNnggyugiJLjhKVKfp1IUCOh3X5TPLZAfc2aSOfTqvsPx5T9Z5BbMVhdV876ZeVQG3GG57r_YFpH2EdPElLC_wodfwxFqG_Td7M4pf0H8ut2bDs0IxKrWbqTcTETnwpffcBwU42vhtB4Texn3cjVXNeiaVLt_NGqk1QWxTzA"/>
+<!-- PromptPay Logo Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-white p-1 rounded-lg shadow-md border border-slate-50">
+<img alt="PromptPay" class="h-5" data-alt="PromptPay blue and orange logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxB5SrbwBROY3wxnzjtVlf3A8V85IqJJcDrCt9LnWTpUp5mgS3CZi-04vD-yA8WI2azUxQ28EH0hivqdUbObJ68q4DlWoFrFJ7-wpiXn20ldqL6Syt43Yk8sXBUMZGVARfNK_70Dud6QKaltKQgEHijYK7D3fVqrW5Ua9quPlZKhdo_6L34-_svixBArVNUJ0vkJ2V_upuxuAiCdxWL6tJQOXoYo2mZWTZfy3UeB4jLps5OmInr-v1EKkYw5s5VAPE1iTx2ajGRg"/>
+</div>
+</div>
+<!-- Scanning Line Effect -->
+<div class="absolute left-0 right-0 qr-scanner-line opacity-30"></div>
+</div>
+</div>
+<!-- Countdown Timer -->
+<div class="flex flex-col items-center gap-4 mb-10">
+<div class="relative size-28 flex items-center justify-center">
+<!-- Progress Ring -->
+<svg class="absolute size-full -rotate-90">
+<circle class="text-slate-100" cx="56" cy="56" fill="transparent" r="52" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-primary" cx="56" cy="56" fill="transparent" r="52" stroke="currentColor" stroke-dasharray="326" stroke-dashoffset="81" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<div class="text-center z-10">
+<p class="text-[9px] uppercase text-slate-400 font-bold tracking-widest">หมดเวลาใน</p>
+<p class="text-2xl font-bold text-slate-800">14:59</p>
+</div>
+</div>
+<p class="text-sm text-slate-500 font-medium">กรุณาชำระเงินภายในเวลาที่กำหนด</p>
+</div>
+<!-- Account Info Card -->
+<div class="w-full bg-surface-light rounded-2xl p-6 mb-8 border border-slate-100">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="size-12 bg-white rounded-xl shadow-sm border border-slate-50 flex items-center justify-center p-1.5">
+<img alt="PromptPay" class="w-full h-auto" data-alt="Small PromptPay logo for reference" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_2h37d4KYEHFSrA_g9Dxx9DlxDff9I384E_fH2cNoCIiCZmf97_UwMPDmsarEkSHv9XMqYp85hlD48nMx8xz019JQIMaZwMxqPI15CrI5sAgvnGAlbJE4FWtW_eraqqfBbsyzIWOi1v4iJ9zvRCdNyGM3b5xjRTBqPFy6VmgiHYWp9pzYGa0Axb8HiQntot645MLBYAR_8fVTRc5MF4fjixvdYnID5zwnemuN3Oav4QsxTN-sCgMl57wxAsqdkGOlVEaKhEnWaw"/>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium">PromptPay ID</p>
+<p class="text-base font-bold text-slate-900">098-XXX-1234</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-500 font-medium">ชื่อบัญชี</p>
+<p class="text-base font-bold text-slate-900">บจก. ทีเอช ล็อตโต้</p>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-primary text-white font-bold text-sm hover:bg-opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                    บันทึกรูป QR
+                </button>
+<button class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-white text-slate-700 border border-slate-200 font-bold text-sm hover:bg-slate-50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+                    คัดลอกเลข
+                </button>
+</div>
+</div>
+<!-- Instructions -->
+<div class="w-full">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] text-center mb-6">ขั้นตอนการชำระเงิน</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="flex flex-col items-center text-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-sm border border-slate-200">1</div>
+<p class="text-[11px] leading-relaxed text-slate-600 font-bold">เปิดแอปธนาคาร<br/>ในมือถือ</p>
+</div>
+<div class="flex flex-col items-center text-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-sm border border-slate-200">2</div>
+<p class="text-[11px] leading-relaxed text-slate-600 font-bold">สแกน QR Code<br/>จากรูปที่บันทึก</p>
+</div>
+<div class="flex flex-col items-center text-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-sm border border-slate-200">3</div>
+<p class="text-[11px] leading-relaxed text-slate-600 font-bold">อัปโหลดสลิป<br/>เพื่อยืนยัน</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto border-t border-slate-100 bg-white/95 backdrop-blur-xl px-4 pb-8 pt-3 flex justify-around items-center z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px] font-bold">สลากของฉัน</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<div class="p-2 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold">เติมเงิน</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-[10px] font-bold">ผลรางวัล</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">โปรไฟล์</span>
+</a>
+</nav>
+<!-- iOS Indicator -->
+<div class="fixed bottom-1 left-0 right-0 flex justify-center pointer-events-none z-[60]">
+<div class="w-32 h-1 bg-slate-200 rounded-full"></div>
+</div>
+</body></html>

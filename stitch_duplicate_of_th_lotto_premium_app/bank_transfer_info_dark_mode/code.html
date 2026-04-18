@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00C853",
+                        "background-light": "#FFFFFF",
+                        "surface-light": "#F8FAFC",
+                        "accent-amber": "#B45309"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Prompt", "sans-serif"],
+                        "thai": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(0, 200, 83, 0.2);
+        }
+        .glass-card {
+            background: #ffffff;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -5px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md px-4 py-4 border-b border-slate-100">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<button class="w-10 h-10 flex items-center justify-start text-slate-400">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-slate-900 text-lg font-bold tracking-tight uppercase">TH-LOTTO Premium</h1>
+<div class="flex items-center gap-1.5 mt-1">
+<div class="h-1.5 w-6 rounded-full bg-primary"></div>
+<div class="h-1.5 w-6 rounded-full bg-primary"></div>
+<div class="h-1.5 w-6 rounded-full bg-slate-200"></div>
+</div>
+</div>
+<div class="w-10 h-10 flex items-center justify-end">
+<span class="text-xs font-bold text-primary">STEP 2/3</span>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-5 py-6 space-y-6">
+<!-- Transfer Amount Section -->
+<section class="text-center py-4">
+<p class="text-slate-500 text-sm font-thai mb-1">จำนวนเงินที่ต้องโอน</p>
+<h2 class="text-5xl font-extrabold text-primary neon-glow tracking-tight">฿500.00</h2>
+<div class="mt-3 inline-flex items-center gap-2 px-3 py-1 bg-amber-50 border border-amber-100 rounded-full">
+<span class="material-symbols-outlined text-accent-amber text-sm">warning</span>
+<p class="text-accent-amber text-xs font-thai font-medium uppercase tracking-wide">โปรดโอนยอดให้ตรงตามที่ระบุ</p>
+</div>
+</section>
+<!-- Bank Details Card -->
+<div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-[0.03]">
+<span class="material-symbols-outlined text-6xl text-slate-900">account_balance</span>
+</div>
+<div class="flex items-center gap-4 mb-6 relative z-10">
+<div class="w-14 h-14 rounded-xl bg-[#00A950] flex items-center justify-center shrink-0 shadow-sm">
+<span class="text-white font-bold text-2xl">K</span>
+</div>
+<div>
+<h3 class="text-slate-500 text-xs font-thai uppercase tracking-wider">ธนาคารกสิกรไทย</h3>
+<p class="text-slate-900 text-lg font-semibold font-thai tracking-tight">บริษัท ไทยลอตโต จำกัด</p>
+</div>
+</div>
+<div class="space-y-4 relative z-10">
+<!-- Account Number Row -->
+<div class="group">
+<label class="text-slate-400 text-[11px] font-thai uppercase mb-1.5 block tracking-widest">เลขที่บัญชี</label>
+<div class="flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl px-4 py-3 border border-slate-100">
+<span class="text-xl font-bold tracking-[0.15em] text-slate-900">123-2-88544-1</span>
+<button class="flex items-center justify-center text-primary hover:scale-110 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Reference Number Row -->
+<div class="group">
+<label class="text-slate-400 text-[11px] font-thai uppercase mb-1.5 block tracking-widest">เลขที่อ้างอิง (Ref No.)</label>
+<div class="flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl px-4 py-3 border border-slate-100">
+<span class="text-lg font-medium tracking-wider text-slate-700">THP-99284-88X</span>
+<button class="flex items-center justify-center text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Warning Box -->
+<div class="bg-amber-50 border border-amber-100 rounded-xl p-4 flex gap-3">
+<span class="material-symbols-outlined text-accent-amber">info</span>
+<div class="space-y-1">
+<h4 class="text-accent-amber font-bold font-thai text-sm">ข้อควรระวัง</h4>
+<p class="text-slate-600 text-xs font-thai leading-relaxed">
+                    กรุณาโอนเงินตรงยอด <span class="text-accent-amber font-bold">฿500.00</span> เท่านั้น ระบบจะปรับยอดอัตโนมัติภายใน 1-3 นาที หากโอนผิดยอดการตรวจสอบอาจล่าช้า
+                </p>
+</div>
+</div>
+<!-- Visual Step Guide -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-50 rounded-xl p-3 flex flex-col items-center justify-center text-center space-y-1 border border-slate-100">
+<span class="material-symbols-outlined text-slate-400 text-xl">timer</span>
+<span class="text-[10px] text-slate-400 font-thai">รอดำเนินการ</span>
+<span class="text-xs font-bold text-slate-900 uppercase tracking-tighter">15:00 MIN</span>
+</div>
+<div class="bg-slate-50 rounded-xl p-3 flex flex-col items-center justify-center text-center space-y-1 border border-slate-100">
+<span class="material-symbols-outlined text-slate-400 text-xl">verified_user</span>
+<span class="text-[10px] text-slate-400 font-thai">ความปลอดภัย</span>
+<span class="text-xs font-bold text-slate-900 uppercase tracking-tighter">SECURE SSL</span>
+</div>
+</div>
+</main>
+<!-- Footer Action -->
+<footer class="p-6 bg-white border-t border-slate-100">
+<div class="max-w-md mx-auto space-y-4">
+<button class="w-full bg-primary hover:bg-[#00B24A] text-white font-bold py-4 rounded-xl shadow-[0_8px_20px_rgba(0,200,83,0.25)] transition-all flex items-center justify-center gap-2 text-lg active:scale-[0.98]">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-thai">อัปโหลดสลิป</span>
+</button>
+<button class="w-full text-slate-400 font-medium py-2 text-sm font-thai hover:text-slate-600 transition-colors">
+                ยกเลิกรายการนี้
+            </button>
+</div>
+</footer>
+<!-- Decorative background elements -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] pointer-events-none -z-10 rounded-full"></div>
+<div class="fixed bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-primary/5 blur-[100px] pointer-events-none -z-10 rounded-full"></div>
+</body></html>

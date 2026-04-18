@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>รายการหวยรายวัน - TH-LOTTO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a7f2b",
+                        "background-light": "#f8faf8",
+                        "background-dark": "#122015",
+                        "gold-accent": "#D4AF37"
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8faf8;
+        }
+        .premium-shadow {
+            box-shadow: 0 10px 30px -5px rgba(26, 127, 43, 0.08);
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<div class="h-12 w-full bg-white/80 dark:bg-background-dark/80 sticky top-0 z-50 ios-blur"></div>
+<header class="sticky top-12 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-primary/5 px-6 py-4 flex items-center justify-between">
+<button class="flex items-center justify-center text-slate-400 hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-3xl">chevron_left</span>
+</button>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">รายการหวยรายวัน</h1>
+<div class="w-8"></div>
+</header>
+<main class="pb-32">
+<!-- Filter Tabs -->
+<div class="mt-4 px-6 overflow-x-auto no-scrollbar">
+<div class="flex gap-3 pb-2">
+<button class="px-6 py-2.5 bg-primary text-white rounded-full font-bold text-sm shadow-lg shadow-primary/20 whitespace-nowrap">ทั้งหมด</button>
+<button class="px-6 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full font-semibold text-sm border border-slate-100 dark:border-slate-700 whitespace-nowrap hover:bg-slate-50 transition-colors">รัฐบาล</button>
+<button class="px-6 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full font-semibold text-sm border border-slate-100 dark:border-slate-700 whitespace-nowrap hover:bg-slate-50 transition-colors">ต่างประเทศ</button>
+<button class="px-6 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full font-semibold text-sm border border-slate-100 dark:border-slate-700 whitespace-nowrap hover:bg-slate-50 transition-colors">หุ้น</button>
+</div>
+</div>
+<!-- Lottery Cards List -->
+<div class="px-6 mt-6 space-y-4">
+<!-- หวยรัฐบาล -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="หวยรัฐบาล" class="w-full h-full object-cover" src="https://play-lh.googleusercontent.com/4pg4yiOE00PNQGeovUPxL_svNuhBej5poDY9Ts6V9Qd_BSaWwcDLv8kFbsGAq_9isuI=w240-h480-rw"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">หวยรัฐบาล</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">900</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base text-red-500">schedule</span>
+<span class="font-mono font-bold text-base text-red-500">05:45:12</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+<!-- หวยลาวพัฒนา -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="หวยลาวพัฒนา" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw3HH2loVwWM7m6MBxg6WtVgrQVWmx4PziMgDyHjxPHp_LrMSIN5tTLYqW5cG0AsOZaD65CadTYxBxWP7_bLkodJa4LKcGaiVt76QkQoTufkQ8LmwpBA3XD3wpxtAQq5jYV0oHviCQ5Vosf3KxtOOepN--1MC0mTnQm-SnvusKE4Dx594qaS3rhDs6hjnSgLGRShK76-dFsBZQxG-wvbNJWUwb92ibF2juCz3rNL7vddnpEDfYh_eb_TmkGQ8NR0hbtV2Sw5xGIQ"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">หวยลาวพัฒนา</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">850</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="font-mono font-bold text-base">20:25:00</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+<!-- ฮานอย VIP -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="ฮานอย VIP" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1gOxT94x-vb9KtVemhmh3KJ8C1_Lt2GlTiCt_igCbjZQrvBEehvX5LGURJjymGXsos3fqOODRpg6vlHgemOnId8TpWiOmuOGwWE7S2Ocwj0jSzL01NrJJ8UK-lprGZ0Zfe2CXfQAGjDHkZoNPQ9qhCZqHtd6eJpX8K9BsQqI2irTuA6MtRRbOwj68FRNdaYV-2oC72CssXTbAIOS9ykjbTcPyL7Ilso_3Kgmvw9w2nqOiXVzCcVcWhFnyC1xFbS472G-fzWOqkw"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">ฮานอย VIP</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">850</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="font-mono font-bold text-base">19:15:00</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+<!-- ฮานอยปกติ -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="ฮานอยปกติ" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj9K6MJ8Fq_B4Z1tGuiI2zSq4-zwSUbj3d4gHNGd9ZNslKGLF4kw0Jc7EM0lXaPk9P3TsASFBW6IYYORRZKpxJ3a6e3BsoExruoZu6Qxd_uTjzRP7w51osZtBeA-QF0qT7kieFwzqLSPwbK285t4RkHBWExk7ur66tmHX9lzvMZA3GHyAVdpkezS3NpLxmajuDzRKtFT25wVvmBhEuO8liA6L-UQeh4z1gQKgyrbjkg_hzHaZIswixlP30K2OcPRoi3dsGLrtfUg"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">ฮานอยปกติ</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">850</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="font-mono font-bold text-base">18:15:00</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+<!-- หวยมาเลย์ -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="หวยมาเลย์" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3KtQSkG2Fpy_70X_cPRy70euMLiVMWdxKREoqeAI93rWLpwIwi8LifnRZ4IqTpeexD49JT0GhIi3Aj-bTjtcHhZdM67HRjLuHuJqy8tEFCDhcjOI8V3gq0Cp3Y-LCprr8PB0m5JbG2NQhjESnr5MryCgECoGS5NKDON4TS34dNjq-bTEfHPRdkFkxOsFeSIapCybl9eEQjhsVJblhiWsuh5zzx4LIfj-ILWq_Re3HtQnH2cNNHEZuxQU8GpqhZLmstayHGq58IA"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">หวยมาเลย์</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">850</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="font-mono font-bold text-base">18:00:00</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+<!-- หุ้นดาวน์โจนส์ -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="หุ้นดาวน์โจนส์" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyXh34oUxHIcsAh5cKxgtpdvi9QE13gz41z5G-tjQrHBMOQiT-QjkKzAqasKYrL9aglNIfsirc-TId_iVcZPF_267a-89fue5LbHU5tusltexrg1XOb_zsPrFTd7x4DdrAx5Qiec3SuYXfuJWzTnJXUtShO1lQETVd7aTpsq44RvBjyFRiIAGh6ka9VyOtQ4tKZAsPwA3jl9kuk_k-XmRROnTLpmlcIVl0wLwN2Z97MR3nDhZs9fARTlZmV4cxmf9I6d2Z9isiQA"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">หุ้นดาวน์โจนส์</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">95</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="font-mono font-bold text-base">01:00:00</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+<!-- หุ้นนิเคอิเช้า -->
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-6 premium-shadow border border-primary/5 group">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center">
+<img alt="หุ้นนิเคอิเช้า" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfip4cQCSRWtbUaH_p7Ju6rb1RZxZMJWBPPXvV_iuh71PZX-HTXeedMnEaRgHxcAfeBZ8AA0bR6Iepmvuv02ae6lvCQjg4Aa8Ox2aE7vx7SjGA-H9sNt_I64scFjJ3WrRykS888YKUgw7EEylpmxl0wtItormet30robj0K-h7QidzLVoxJDBdt89jK4LyUwf-zZTukVXajPqNK4S2Umqx0FFIjQSMSjwSTIn9ydTLhEpxHulAvxNYv1SxIYAORA941hnWlZWcvQ"/>
+</div>
+<div>
+<h3 class="text-[1.1rem] font-extrabold text-slate-900 dark:text-white">หุ้นนิเคอิเช้า</h3>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-500">เปิดรับแทง</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">อัตราจ่าย</p>
+<p class="text-lg font-extrabold text-slate-900 dark:text-white">บาทละ <span class="text-primary">95</span></p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-5 border-t border-slate-100 dark:border-slate-800/50">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">ปิดรับใน</p>
+<div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="font-mono font-bold text-base">09:15:00</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3.5 rounded-full font-extrabold text-sm shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        แทงเลย
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 ios-blur border-t border-slate-100 dark:border-slate-800 px-2 pb-8 pt-3 flex justify-around items-end z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">home</span>
+<span class="text-[10px] font-bold">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary relative" href="#">
+<div class="absolute -top-12 bg-primary size-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-background-light dark:border-background-dark active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1">confirmation_number</span>
+</div>
+<span class="text-[10px] font-bold mt-4">แทงหวย</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">leaderboard</span>
+<span class="text-[10px] font-bold">ผลรางวัล</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">account_balance_wallet</span>
+<span class="text-[10px] font-bold">กระเป๋าเงิน</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">person</span>
+<span class="text-[10px] font-bold">โปรไฟล์</span>
+</a>
+</nav>
+<div class="fixed bottom-0 w-full h-8 bg-white/90 dark:bg-background-dark/90 pointer-events-none"></div>
+</body></html>

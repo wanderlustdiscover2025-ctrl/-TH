@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TH-LOTTO Premium Wallet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a7f2b",
+                        "gold-premium": "#D4AF37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#122015",
+                        "card-bg": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Prompt", "sans-serif"],
+                        "thai": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -5px rgba(26, 127, 43, 0.1)',
+                        'soft': '0 4px 20px rgba(0,0,0,0.04)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glossy-green {
+            background: linear-gradient(135deg, #1a7f2b 0%, #2ecc71 100%);
+            box-shadow: 0 8px 20px rgba(26, 127, 43, 0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex justify-center items-start text-slate-900 dark:text-slate-100">
+<div class="w-full max-w-md bg-white dark:bg-slate-900 min-h-screen flex flex-col shadow-2xl relative overflow-hidden">
+<!-- Header -->
+<header class="pt-8 pb-6 px-6 flex flex-col items-center">
+<div class="w-full flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<h2 class="text-lg font-bold font-thai tracking-tight">กระเป๋าเงิน</h2>
+</div>
+<button class="size-10 rounded-full border border-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="text-center mt-4">
+<p class="text-slate-500 font-thai text-sm mb-1">สวัสดีคุณ</p>
+<h3 class="text-xl font-bold font-thai mb-6">คุณ สมชาย ใจดี</h3>
+<div class="bg-primary/5 rounded-xl px-8 py-6 border border-primary/10">
+<p class="text-primary/70 font-thai text-xs font-semibold tracking-wider uppercase mb-2">ยอดเงินคงเหลือ</p>
+<div class="flex items-baseline justify-center gap-1">
+<span class="text-2xl font-bold text-primary">฿</span>
+<h1 class="text-4xl font-extrabold text-primary tracking-tight">10,500.00</h1>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Actions -->
+<div class="px-6 grid grid-cols-2 gap-4 mb-8">
+<button class="glossy-green text-white h-16 rounded-2xl flex items-center justify-center gap-2 font-thai font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+<span>ฝากเงิน</span>
+</button>
+<button class="bg-white border-2 border-primary text-primary h-16 rounded-2xl flex items-center justify-center gap-2 font-thai font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+<span>ถอนเงิน</span>
+</button>
+</div>
+<!-- Promotions -->
+<section class="mb-8">
+<div class="px-6 flex justify-between items-center mb-4">
+<h4 class="font-thai font-bold text-lg">โปรโมชั่นแนะนำ</h4>
+<button class="text-primary font-thai text-sm font-semibold">ดูทั้งหมด</button>
+</div>
+<div class="flex overflow-x-auto gap-4 px-6 hide-scrollbar">
+<div class="min-w-[280px] bg-slate-50 rounded-2xl p-4 border border-slate-100 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">redeem</span>
+</div>
+<div>
+<p class="font-thai font-bold text-sm">โบนัสฝากครั้งแรก</p>
+<p class="font-thai text-xs text-slate-500">รับเพิ่มทันที 10% สูงสุด 500.-</p>
+</div>
+</div>
+</div>
+<div class="min-w-[280px] bg-slate-50 rounded-2xl p-4 border border-slate-100 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-xl bg-gold-premium/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-gold-premium text-3xl">stars</span>
+</div>
+<div>
+<p class="font-thai font-bold text-sm">ลูกค้า VIP ระดับทอง</p>
+<p class="font-thai text-xs text-slate-500">คืนเงินทุกยอดเสีย 5% ทุกสัปดาห์</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transaction History -->
+<section class="px-6 mb-24">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-thai font-bold text-lg">ประวัติรายการ</h4>
+<span class="material-symbols-outlined text-slate-400">tune</span>
+</div>
+<div class="space-y-4">
+<!-- Transaction Item 1 -->
+<div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-50 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-yellow-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-600">military_tech</span>
+</div>
+<div>
+<p class="font-thai font-bold text-sm">ถูกรางวัลเลขท้าย 2 ตัว</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400 font-thai">16 ก.ค. 2566 • 16:05</span>
+<span class="px-2 py-0.5 rounded-full bg-gold-premium/10 text-gold-premium text-[10px] font-thai font-bold">สำเร็จ</span>
+</div>
+</div>
+</div>
+<p class="font-bold text-primary font-display">+฿2,000.00</p>
+</div>
+<!-- Transaction Item 2 -->
+<div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-50 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-green-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600">input</span>
+</div>
+<div>
+<p class="font-thai font-bold text-sm">ฝากเงินผ่าน K-Plus</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400 font-thai">15 ก.ค. 2566 • 10:30</span>
+<span class="px-2 py-0.5 rounded-full bg-gold-premium/10 text-gold-premium text-[10px] font-thai font-bold">สำเร็จ</span>
+</div>
+</div>
+</div>
+<p class="font-bold text-primary font-display">+฿5,000.00</p>
+</div>
+<!-- Transaction Item 3 -->
+<div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-50 shadow-soft">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-red-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-400 text-xl">output</span>
+</div>
+<div>
+<p class="font-thai font-bold text-sm">ถอนเงิน</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400 font-thai">14 ก.ค. 2566 • 20:15</span>
+<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-400 text-[10px] font-thai font-bold">รอดำเนินการ</span>
+</div>
+</div>
+</div>
+<p class="font-bold text-rose-500 font-display">-฿1,500.00</p>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/80 backdrop-blur-lg border-t border-slate-100 px-6 pb-8 pt-4 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-thai font-medium">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px] font-thai font-medium">สลากของฉัน</span>
+</a>
+<div class="relative -top-2">
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full scale-150"></div>
+<a class="relative flex flex-col items-center gap-1 text-primary bg-primary/10 px-4 py-2 rounded-2xl border border-primary/20" href="#">
+<span class="material-symbols-outlined text-gold-premium fill-1" style="font-variation-settings: 'FILL' 1;">wallet</span>
+<span class="text-[10px] font-thai font-bold">กระเป๋าเงิน</span>
+</a>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-thai font-medium">ประวัติ</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-thai font-medium">โปรไฟล์</span>
+</a>
+</nav>
+<!-- Decorative backgrounds for premium feel -->
+<div class="absolute -top-24 -right-24 size-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+<div class="absolute top-1/2 -left-24 size-48 bg-gold-premium/5 rounded-full blur-3xl -z-10"></div>
+</div>
+</body></html>

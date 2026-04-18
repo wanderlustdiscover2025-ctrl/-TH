@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Prompt', 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-container": "#97f994",
+                        "primary-container": "#1a7e2a",
+                        "tertiary-fixed-dim": "#dec800",
+                        "on-tertiary-container": "#484000",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#7cdc7b",
+                        "primary-fixed": "#97f994",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#504700",
+                        "on-secondary-fixed-variant": "#005314",
+                        "on-secondary-container": "#097522",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#3f4a3d",
+                        "secondary-fixed": "#97f994",
+                        "on-primary-fixed": "#002204",
+                        "primary-fixed-dim": "#7cdc7b",
+                        "outline-variant": "#bfcab9",
+                        "tertiary-fixed": "#fce42b",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed-variant": "#005314",
+                        "primary": "#00631a",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "on-secondary-fixed": "#002204",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-container": "#c6ffbf",
+                        "inverse-primary": "#7cdc7b",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#c0ac00",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary": "#6a5f00",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#6f7a6c",
+                        "surface-tint": "#006e1d",
+                        "surface-container": "#edeeef",
+                        "secondary": "#006e1d",
+                        "on-tertiary-fixed": "#201c00",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9fa",
+                        "on-tertiary": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-white dark:bg-zinc-950 border-b border-zinc-100 dark:border-zinc-800 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="p-2 transition-all duration-200 active:scale-95 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-full">
+<span class="material-symbols-outlined text-zinc-600">arrow_back</span>
+</button>
+<h1 class="text-2xl font-black text-green-700 dark:text-green-500 tracking-tight font-['Manrope']">TH-LOTTO Premium</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 transition-all duration-200 active:scale-95 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-full">
+<span class="material-symbols-outlined text-green-700 dark:text-green-500">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-zinc-200 overflow-hidden border border-zinc-100">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="User profile photo in circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2uIQOfGD8t-36Xp4YpPQe2IesA4hoCI3LRRufSgJ6Fy5f7cI_LIkjTkwI5C1SpqVLlu2upN0PLyN_4-n2inQqZpx0RhDO51kkYijs6lA2EX1Su2Z17V06Vi7V64VI8BO6ZhLcZp34AwZ94SLI6J37gY4EhqZxqi4eSOemn5UGMs5ztN04AlqpRthfHtlsycFSS2-dvlSlnUt5nR0Rp2M-e0FAlAyrmhquv9Aqa7pYMs43h9TLXuOcPAM0OXvrb2w7894FxWvPg"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-4 max-w-2xl mx-auto">
+<!-- Profile Picture Section -->
+<section class="flex flex-col items-center mb-8">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-surface-container">
+<img alt="Profile Large" class="w-full h-full object-cover" data-alt="Large detailed user profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLwLDa76SQIySkH9muL32MhJxl-EswrvxmEWbm30n2DvOYV7rvVhCOy1RnK2O-dwdgr0yVO5yYstZg_EJLjLwihmdndtJJur0T6Or9mrtMKcFU3HkM3GaR5Xk5Ux8bqB3EOMklujDNFGOslbZwJm883qFCff7-AJluh-xlgRh6oByuM53y9JUaswGvUFHoSCuFA-6csybke-Q6GKKrLAuzppymIJoYlHeZ91fMr7Y0qlGx_PyTqsKVvowbDKz5HAShLVss07REFw"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-tertiary-fixed text-on-tertiary-fixed p-3 rounded-full shadow-lg border-4 border-white transition-all duration-200 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</button>
+</div>
+<p class="mt-4 text-sm font-medium text-zinc-500 font-label">แก้ไขรูปโปรไฟล์</p>
+</section>
+<!-- Edit Form -->
+<section class="space-y-6">
+<div class="bg-white p-6 rounded-lg shadow-sm border border-zinc-100">
+<div class="space-y-5">
+<!-- Read-only Phone Number -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-zinc-500 px-1">หมายเลขโทรศัพท์ (ไม่สามารถแก้ไขได้)</label>
+<div class="flex items-center gap-3 p-4 bg-zinc-50 border border-zinc-100 rounded-lg text-zinc-400">
+<span class="material-symbols-outlined text-zinc-400">call</span>
+<span class="font-medium">08x-xxx-xxxx</span>
+<span class="ml-auto material-symbols-outlined text-zinc-300">lock</span>
+</div>
+</div>
+<!-- Full Name Input -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface-variant px-1" for="full_name">ชื่อ-นามสกุล</label>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary group-focus-within:text-primary-container">person</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none font-medium" id="full_name" type="text" value="สมชาย ใจดี"/>
+</div>
+</div>
+<!-- Email Input (Optional) -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="block text-sm font-semibold text-on-surface-variant" for="email">อีเมล</label>
+<span class="text-xs text-zinc-400 font-label italic">(ไม่บังคับ)</span>
+</div>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-primary group-focus-within:text-primary-container">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none font-medium" id="email" placeholder="example@email.com" type="email"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Info Section -->
+<div class="bg-white p-6 rounded-lg shadow-sm border border-zinc-100">
+<h3 class="text-green-700 font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">verified_user</span>
+                    ข้อมูลความปลอดภัย
+                </h3>
+<div class="divide-y divide-zinc-50">
+<div class="py-4 flex justify-between items-center group cursor-pointer">
+<div>
+<p class="font-semibold text-on-surface">เปลี่ยนรหัสผ่าน</p>
+<p class="text-xs text-zinc-500">แนะนำให้เปลี่ยนทุกๆ 3 เดือน</p>
+</div>
+<span class="material-symbols-outlined text-zinc-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="py-4 flex justify-between items-center group cursor-pointer">
+<div>
+<p class="font-semibold text-on-surface">PIN 6 หลัก</p>
+<p class="text-xs text-zinc-500">ตั้งค่าความปลอดภัยสำหรับการถอนเงิน</p>
+</div>
+<span class="material-symbols-outlined text-zinc-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-4 flex flex-col gap-3">
+<button class="w-full py-4 bg-primary text-white font-bold rounded-full shadow-lg shadow-green-200 active:scale-[0.98] transition-all duration-200">
+                    บันทึกการเปลี่ยนแปลง
+                </button>
+<button class="w-full py-4 bg-white text-error border border-error-container font-bold rounded-full active:scale-[0.98] transition-all duration-200">
+                    ออกจากระบบ
+                </button>
+</div>
+<div class="text-center pb-8">
+<p class="text-zinc-400 text-xs font-['Manrope']">TH-LOTTO Premium V7.5.0</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-6 pt-2 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-t border-zinc-100 dark:border-zinc-800 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] rounded-t-3xl">
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-green-600 animate-pulse-once cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-green-600 animate-pulse-once cursor-pointer">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-wider">Bet</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-green-600 animate-pulse-once cursor-pointer">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-wider">Results</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-green-600 animate-pulse-once cursor-pointer">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-wider">Wallet</span>
+</div>
+<div class="flex flex-col items-center justify-center text-green-700 dark:text-yellow-500 bg-green-50 dark:bg-green-900/20 rounded-full px-4 py-1 animate-pulse-once cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-wider">Menu</span>
+</div>
+</nav>
+</body></html>

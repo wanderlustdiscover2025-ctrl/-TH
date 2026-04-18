@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TH-LOTTO Premium - Deposit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d676",
+                        "primary-dark": "#00b362",
+                        "background-light": "#ffffff",
+                        "background-muted": "#f8fafc",
+                    },
+                    fontFamily: {
+                        "display": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glossy-btn {
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+        }
+        .neon-glow-light {
+            box-shadow: 0 4px 14px 0 rgba(0, 214, 118, 0.3);
+        }
+        .keypad-press:active {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        .shadow-premium {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 min-h-screen flex flex-col font-display">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between p-4 pt-6">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight text-slate-800">เติมเงิน</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Balance & Amount Display Section -->
+<section class="flex flex-col items-center px-6 py-4 space-y-2">
+<p class="text-slate-500 text-sm font-medium">ยอดเงินปัจจุบัน: <span class="text-slate-800 font-bold">฿500.00</span></p>
+<div class="py-8">
+<h2 class="text-primary text-6xl font-extrabold tracking-tight drop-shadow-sm">
+                ฿0.00
+            </h2>
+</div>
+<div class="bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5">
+<p class="text-primary-dark text-xs font-semibold">ฝากขั้นต่ำ 100 บาท</p>
+</div>
+</section>
+<!-- Quick Select Grid -->
+<section class="px-6 py-4">
+<div class="grid grid-cols-3 gap-3">
+<button class="flex items-center justify-center py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-slate-600 font-semibold hover:border-primary/50 hover:text-primary transition-all active:scale-95 shadow-sm">
+                100฿
+            </button>
+<button class="flex items-center justify-center py-3.5 px-4 rounded-2xl border-2 border-primary bg-primary/5 text-primary-dark font-bold neon-glow-light transition-all active:scale-95">
+                300฿
+            </button>
+<button class="flex items-center justify-center py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-slate-600 font-semibold hover:border-primary/50 hover:text-primary transition-all active:scale-95 shadow-sm">
+                500฿
+            </button>
+<button class="flex items-center justify-center py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-slate-600 font-semibold hover:border-primary/50 hover:text-primary transition-all active:scale-95 shadow-sm">
+                1,000฿
+            </button>
+<button class="flex items-center justify-center py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-slate-600 font-semibold hover:border-primary/50 hover:text-primary transition-all active:scale-95 shadow-sm">
+                3,000฿
+            </button>
+<button class="flex items-center justify-center py-3.5 px-4 rounded-2xl border border-slate-200 bg-white text-slate-600 font-semibold hover:border-primary/50 hover:text-primary transition-all active:scale-95 shadow-sm">
+                5,000฿
+            </button>
+</div>
+</section>
+<div class="flex-grow"></div>
+<!-- Numeric Keypad Section -->
+<section class="bg-slate-50/80 backdrop-blur-xl rounded-t-[3rem] p-6 pb-10 border-t border-slate-200 shadow-premium">
+<div class="grid grid-cols-3 gap-y-2 gap-x-6 mb-8">
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">1</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">2</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">3</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">4</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">5</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">6</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">7</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">8</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">9</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">.</button>
+<button class="keypad-press text-2xl font-semibold py-4 text-slate-700 rounded-2xl transition-all">0</button>
+<button class="keypad-press flex items-center justify-center py-4 text-slate-700 rounded-2xl transition-all">
+<span class="material-symbols-outlined text-3xl">backspace</span>
+</button>
+</div>
+<!-- Main CTA Button -->
+<button class="w-full bg-primary py-5 rounded-2xl text-white font-bold text-xl relative overflow-hidden active:scale-[0.98] transition-all shadow-[0_12px_24px_-8px_rgba(0,214,118,0.5)] glossy-btn border-b-4 border-primary-dark">
+<span class="relative z-10 tracking-wide">ถัดไป</span>
+<div class="absolute inset-0 bg-white/20 opacity-0 active:opacity-100 transition-opacity"></div>
+</button>
+</section>
+<!-- Background Decoration -->
+<div class="fixed -top-20 -right-20 w-80 h-80 bg-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="fixed top-1/4 -left-20 w-64 h-64 bg-slate-100 blur-[80px] rounded-full pointer-events-none"></div>
+</body></html>

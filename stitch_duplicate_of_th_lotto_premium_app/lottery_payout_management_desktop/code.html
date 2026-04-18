@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lottery Admin - จัดการหวยและอัตราจ่าย</title>
+<!-- Google Fonts: Manrope for UI, Prompt for Thai context, Inter for Labels -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#484000",
+              "on-secondary-fixed-variant": "#005314",
+              "tertiary-container": "#c0ac00",
+              "inverse-primary": "#7cdc7b",
+              "tertiary-fixed": "#fce42b",
+              "tertiary": "#6a5f00",
+              "primary-fixed": "#97f994",
+              "on-primary-fixed-variant": "#005314",
+              "surface-container-low": "#f3f4f5",
+              "secondary-fixed": "#97f994",
+              "on-tertiary-fixed": "#201c00",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary": "#ffffff",
+              "on-primary-container": "#c6ffbf",
+              "error-container": "#ffdad6",
+              "surface-dim": "#d9dadb",
+              "primary-container": "#1a7e2a",
+              "on-secondary-container": "#097522",
+              "on-background": "#191c1d",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#504700",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "on-primary-fixed": "#002204",
+              "on-surface-variant": "#3f4a3d",
+              "secondary-container": "#97f994",
+              "inverse-on-surface": "#f0f1f2",
+              "primary-fixed-dim": "#7cdc7b",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#191c1d",
+              "tertiary-fixed-dim": "#dec800",
+              "primary": "#00631a",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#bfcab9",
+              "outline": "#6f7a6c",
+              "surface-variant": "#e1e3e4",
+              "surface-tint": "#006e1d",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#7cdc7b",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#002204",
+              "background": "#f8f9fa",
+              "secondary": "#006e1d"
+            },
+            fontFamily: {
+              "headline": ["Prompt", "Manrope", "sans-serif"],
+              "body": ["Prompt", "Manrope", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-white border-r border-slate-100 shadow-xl w-64 z-[60]">
+<div class="px-6 mb-10">
+<h1 class="text-2xl font-black text-emerald-800">LotteryPro</h1>
+<p class="text-xs text-slate-500 font-manrope">Management Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-slate-600 hover:bg-slate-50 mx-2 px-4 py-3 rounded-full flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-sm">Dashboard</span>
+</a>
+<a class="bg-emerald-50 text-emerald-700 font-bold rounded-full mx-2 px-4 py-3 border-l-4 border-yellow-500 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">casino</span>
+<span class="font-manrope text-sm">Lottery Types</span>
+</a>
+<a class="text-slate-600 hover:bg-slate-50 mx-2 px-4 py-3 rounded-full flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-manrope text-sm">Schedules</span>
+</a>
+<a class="text-slate-600 hover:bg-slate-50 mx-2 px-4 py-3 rounded-full flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-manrope text-sm">Payout Rates</span>
+</a>
+<a class="text-slate-600 hover:bg-slate-50 mx-2 px-4 py-3 rounded-full flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-manrope text-sm">Users</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-full font-bold mb-4 shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                Create New Draw
+            </button>
+<a class="text-slate-600 hover:bg-slate-50 px-4 py-3 rounded-full flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-manrope text-sm">Help Center</span>
+</a>
+<a class="text-slate-600 hover:bg-slate-50 px-4 py-3 rounded-full flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-manrope text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-3 w-full bg-slate-50/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
+<div class="flex items-center gap-8 flex-1">
+<span class="text-xl font-bold text-emerald-800">Lottery Admin</span>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white border border-slate-200 rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm transition-all" placeholder="ค้นหาหวย, ข้อมูลสมาชิก..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-emerald-50 text-slate-500 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-emerald-50 text-slate-500 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-800">Admin Somsak</p>
+<p class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">Super Admin</p>
+</div>
+<img alt="Admin profile" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-100" data-alt="professional middle-aged thai male administrator in smart casual attire with soft office lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvRR5Pq6dIA6tD6-mm3-yk7M-iWmKeEAIPC3xkU-rcuRhj-JSjs0i-ILEyusGnLquCcfEOvBBkOo6RDPkE0M6MA6k8nUSsgo90Olqe3rDWboi87qQmUvuHJs-s4B-k30NA4mZmNXP6tHtaiZUDq8vwrQHwNrQn_xEsYDbi0H33XoRIEjloURZncUpWV5lcpH46uRzcm_hd014puLp_xfezeL4NdvQ1Pas6wAoTEGkXOmuMECxd-xPXaZXrgiHa7Ljeaf-TWF_KviKv"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 mb-1">จัดการหวยและอัตราจ่าย</h2>
+<p class="text-slate-500">ตั้งค่าประเภทหวย รอบการออกรางวัล และอัตราผลตอบแทน</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-full border border-slate-200 bg-white text-slate-700 font-medium hover:bg-slate-50 transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                        ประวัติการแก้ไข
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors flex items-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                        บันทึกการตั้งค่าทั้งหมด
+                    </button>
+</div>
+</div>
+<!-- Lottery Status Overview -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<!-- Card 1: รัฐบาล -->
+<div class="bg-white p-6 rounded-lg shadow-sm border border-emerald-50 hover:border-emerald-200 transition-all relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-50 rounded-full group-hover:scale-125 transition-transform duration-500 opacity-50"></div>
+<div class="flex justify-between items-start mb-4 relative">
+<div class="p-3 bg-emerald-100 text-emerald-700 rounded-2xl">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+</label>
+</div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">หวยรัฐบาล</h3>
+<p class="text-sm text-slate-500 mb-4">งวดวันที่ 1 และ 16</p>
+<div class="flex items-center gap-2 text-emerald-600 font-bold text-sm bg-emerald-50 py-1 px-3 rounded-full w-fit">
+<span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        ACTIVE
+                    </div>
+</div>
+<!-- Card 2: ฮานอย -->
+<div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:border-emerald-200 transition-all relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4 relative">
+<div class="p-3 bg-blue-50 text-blue-700 rounded-2xl">
+<span class="material-symbols-outlined">flag</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+</label>
+</div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">หวยฮานอย</h3>
+<p class="text-sm text-slate-500 mb-4">ออกรางวัลทุกวัน</p>
+<div class="flex items-center gap-2 text-emerald-600 font-bold text-sm bg-emerald-50 py-1 px-3 rounded-full w-fit">
+<span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        ACTIVE
+                    </div>
+</div>
+<!-- Card 3: ลาว -->
+<div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:border-emerald-200 transition-all relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4 relative">
+<div class="p-3 bg-red-50 text-red-700 rounded-2xl">
+<span class="material-symbols-outlined">language</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+</label>
+</div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">หวยลาว</h3>
+<p class="text-sm text-slate-500 mb-4">จันทร์, พุธ, ศุกร์</p>
+<div class="flex items-center gap-2 text-slate-400 font-bold text-sm bg-slate-100 py-1 px-3 rounded-full w-fit">
+                        INACTIVE
+                    </div>
+</div>
+<!-- Card 4: หวยหุ้น -->
+<div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:border-emerald-200 transition-all relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4 relative">
+<div class="p-3 bg-purple-50 text-purple-700 rounded-2xl">
+<span class="material-symbols-outlined">show_chart</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+</label>
+</div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">หวยหุ้น</h3>
+<p class="text-sm text-slate-500 mb-4">เปิดตลาดจันทร์-ศุกร์</p>
+<div class="flex items-center gap-2 text-emerald-600 font-bold text-sm bg-emerald-50 py-1 px-3 rounded-full w-fit">
+<span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        ACTIVE
+                    </div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Configuration & Rates -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Detailed Schedule Configuration -->
+<div class="bg-white rounded-lg shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600">schedule</span>
+                                ตั้งค่ารอบการรับแทง: หวยฮานอย
+                            </h3>
+<button class="text-emerald-600 font-bold text-sm hover:underline">แก้ไขการตั้งค่าล่วงหน้า</button>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-widest">เปิดรับแทง</label>
+<div class="relative">
+<input class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold focus:ring-2 focus:ring-emerald-500 outline-none" type="time" value="06:00"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">alarm_on</span>
+</div>
+<p class="text-[10px] text-slate-400">ระบุเวลาที่เริ่มให้สมาชิกส่งโพย</p>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-widest">ปิดรับแทง</label>
+<div class="relative">
+<input class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold focus:ring-2 focus:ring-emerald-500 outline-none" type="time" value="18:00"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">alarm_off</span>
+</div>
+<p class="text-[10px] text-slate-400">ระบุเวลาตัดรอบการรับแทง</p>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-widest">เวลาประกาศผล</label>
+<div class="relative">
+<input class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-bold focus:ring-2 focus:ring-emerald-500 outline-none" type="time" value="18:30"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">campaign</span>
+</div>
+<p class="text-[10px] text-slate-400">ระบุเวลาที่ระบบตรวจผลอัตโนมัติ</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Payout Rates Grid -->
+<div class="bg-white rounded-lg shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600">payments</span>
+                                อัตราจ่ายและลิมิตรับแทง
+                            </h3>
+<div class="flex gap-2">
+<span class="bg-yellow-50 text-yellow-700 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">V1.0 Base</span>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Active</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 border-b border-slate-100">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">ประเภทรางวัล</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-center">ราคาจ่าย (บาท)</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-center">ลิมิตต่อเลข</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-center">สถานะ</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-700">3 ตัวบน</td>
+<td class="px-6 py-4">
+<input class="w-24 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none" type="number" value="950"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-32 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-medium text-slate-600 focus:ring-2 focus:ring-emerald-500 outline-none" type="text" value="50,000"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-700">3 ตัวโต๊ด</td>
+<td class="px-6 py-4">
+<input class="w-24 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none" type="number" value="150"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-32 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-medium text-slate-600 focus:ring-2 focus:ring-emerald-500 outline-none" type="text" value="100,000"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-700">2 ตัวบน/ล่าง</td>
+<td class="px-6 py-4">
+<input class="w-24 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none" type="number" value="95"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-32 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-medium text-slate-600 focus:ring-2 focus:ring-emerald-500 outline-none" type="text" value="200,000"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-700">วิ่งบน</td>
+<td class="px-6 py-4">
+<input class="w-24 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none" step="0.1" type="number" value="3.2"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-32 mx-auto block bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-center font-medium text-slate-600 focus:ring-2 focus:ring-emerald-500 outline-none" type="text" value="500,000"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Analytics & Quick Stats -->
+<div class="space-y-8">
+<!-- Sales Analytics Card -->
+<div class="bg-white rounded-lg shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-slate-100">
+<h3 class="text-lg font-bold text-slate-900">แนวโน้มยอดขายสัปดาห์นี้</h3>
+</div>
+<div class="p-6">
+<div class="h-48 flex items-end gap-3 justify-between px-2 mb-6">
+<div class="w-full bg-emerald-100 rounded-t-lg relative group" style="height: 45%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">45k</div>
+</div>
+<div class="w-full bg-emerald-100 rounded-t-lg relative group" style="height: 60%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">60k</div>
+</div>
+<div class="w-full bg-emerald-100 rounded-t-lg relative group" style="height: 85%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">85k</div>
+</div>
+<div class="w-full bg-emerald-600 rounded-t-lg relative group" style="height: 95%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">95k</div>
+</div>
+<div class="w-full bg-emerald-100 rounded-t-lg relative group" style="height: 70%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">70k</div>
+</div>
+<div class="w-full bg-emerald-100 rounded-t-lg relative group" style="height: 55%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">55k</div>
+</div>
+<div class="w-full bg-emerald-100 rounded-t-lg relative group" style="height: 40%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">40k</div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-slate-400 px-1 mb-6">
+<span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span><span>อา.</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-600"></div>
+<span class="text-sm font-medium text-slate-600">ยอดขายรวมวันนี้</span>
+</div>
+<span class="text-sm font-bold text-slate-900">฿124,500</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+<span class="text-sm font-medium text-slate-600">กำไรที่คาดหวัง</span>
+</div>
+<span class="text-sm font-bold text-slate-900">฿31,125</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Payout Risk Card -->
+<div class="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-lg shadow-lg p-6 text-white overflow-hidden relative">
+<span class="material-symbols-outlined absolute -right-6 -bottom-6 text-9xl opacity-10">warning</span>
+<h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span>
+                            วิเคราะห์ความเสี่ยง
+                        </h4>
+<p class="text-emerald-100 text-sm mb-6 leading-relaxed">ตรวจพบการแทง "เลขดัง" เกิน 80% ของลิมิตในวันนี้ (หวยฮานอย)</p>
+<div class="flex flex-col gap-3">
+<div class="bg-white/10 rounded-xl p-3 flex justify-between items-center">
+<span class="text-xs font-medium">652</span>
+<span class="text-xs font-bold text-yellow-300">85% Limit</span>
+</div>
+<div class="bg-white/10 rounded-xl p-3 flex justify-between items-center">
+<span class="text-xs font-medium">89</span>
+<span class="text-xs font-bold text-yellow-300">72% Limit</span>
+</div>
+</div>
+<button class="w-full mt-6 bg-yellow-500 text-emerald-900 py-2.5 rounded-full font-bold text-sm hover:bg-yellow-400 transition-colors">
+                            จัดการเลขอั้นด่วน
+                        </button>
+</div>
+<!-- System Info -->
+<div class="bg-white rounded-lg p-6 border border-slate-100">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">ข้อมูลระบบล่าสุด</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-sm">history_edu</span>
+<p class="text-xs text-slate-600">แก้ไขอัตราจ่าย 2 ตัวล่าสุดเมื่อ 2 ชม. ที่แล้ว</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-sm">database</span>
+<p class="text-xs text-slate-600">ฐานข้อมูล V1.0 - เชื่อมต่อปกติ</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

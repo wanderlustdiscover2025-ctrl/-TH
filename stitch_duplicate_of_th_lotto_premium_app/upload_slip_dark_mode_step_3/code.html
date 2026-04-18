@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00C875",
+                        "background-light": "#FFFFFF",
+                        "background-soft": "#F8FAFC",
+                        "card-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Prompt", "sans-serif"],
+                        "thai": ["Prompt", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'neon': '0 8px 20px rgba(0, 200, 117, 0.25)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Prompt', 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-border {
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .dashed-primary {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='32' ry='32' stroke='%2300C875' stroke-width='2' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            border-radius: 2rem;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex justify-center items-start">
+<!-- Mobile Container (Simulating iOS Phone) -->
+<div class="relative w-full max-w-[430px] min-h-screen flex flex-col bg-background-light overflow-hidden shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-white/90 backdrop-blur-md">
+<div class="flex items-center justify-between p-4 pt-6">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-900">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-semibold font-thai tracking-tight text-slate-900">แนบสลิปโอนเงิน</h1>
+<div class="size-10"></div>
+</div>
+<!-- Progress Bar Section -->
+<div class="px-6 pb-4">
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-thai font-medium text-slate-400">ขั้นตอนสุดท้าย</span>
+<span class="text-sm font-bold text-primary">3 / 3</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+</header>
+<main class="flex-1 p-6 flex flex-col gap-8">
+<!-- Upload Zone -->
+<section class="relative group">
+<div class="dashed-primary w-full aspect-[4/3] flex flex-col items-center justify-center cursor-pointer transition-all active:scale-95 bg-primary/[0.02] hover:bg-primary/[0.04]">
+<div class="mb-4 relative">
+<div class="relative size-16 flex items-center justify-center rounded-2xl bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-4xl leading-none">add_a_photo</span>
+</div>
+</div>
+<div class="text-center px-4">
+<p class="text-primary font-thai font-semibold text-lg mb-1">แตะเพื่ออัปโหลดสลิป</p>
+<p class="text-slate-400 text-xs font-thai">รองรับไฟล์ JPG, PNG, PDF (สูงสุด 5MB)</p>
+</div>
+</div>
+</section>
+<!-- Summary Card -->
+<section class="flex flex-col gap-3">
+<h2 class="text-sm font-thai font-medium text-slate-400 px-1 uppercase tracking-wider">สรุปรายละเอียดการโอน</h2>
+<div class="bg-white glass-border shadow-soft rounded-xl p-5 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-thai">จำนวนเงิน</span>
+<span class="text-xl font-bold font-display text-slate-900">฿ 500.00</span>
+</div>
+<div class="h-[1px] bg-slate-100 w-full"></div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 font-thai">วันที่โอน</span>
+<span class="text-slate-700 font-display">24 Oct 2023, 14:30</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 font-thai">เลขที่อ้างอิง</span>
+<span class="text-slate-700 font-display uppercase tracking-wide">TXN94205831</span>
+</div>
+</div>
+</section>
+<!-- Tips Section -->
+<section class="flex items-start gap-3 p-4 rounded-xl bg-amber-50 border border-amber-100">
+<span class="material-symbols-outlined text-amber-500 text-xl">info</span>
+<p class="text-amber-700 text-sm font-thai leading-relaxed">
+                    โปรดตรวจสอบความถูกต้องของสลิปและจำนวนเงินก่อนกดปุ่มยืนยันเพื่อให้ระบบดำเนินการได้อย่างรวดเร็ว
+                </p>
+</section>
+</main>
+<!-- Footer Action -->
+<footer class="p-6 pb-10 flex flex-col gap-4 bg-white">
+<div class="text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-thai">TH-LOTTO Premium Service</p>
+</div>
+<button class="w-full h-14 bg-primary text-white font-thai font-bold text-lg rounded-xl shadow-neon hover:brightness-105 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                ยืนยันการโอน
+                <span class="material-symbols-outlined text-2xl">check_circle</span>
+</button>
+<div class="flex justify-center items-center gap-1.5 opacity-60">
+<span class="material-symbols-outlined text-[14px] text-slate-400">verified_user</span>
+<span class="text-[11px] font-thai text-slate-400">ธุรกรรมปลอดภัยและถูกเข้ารหัส</span>
+</div>
+</footer>
+<!-- iOS Bottom Indicator -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-200 rounded-full"></div>
+</div>
+</body></html>

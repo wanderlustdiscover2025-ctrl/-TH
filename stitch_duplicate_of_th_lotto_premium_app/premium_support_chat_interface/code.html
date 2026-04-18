@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Support Chat Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a7f2b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#122015",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-gradient {
+            background: linear-gradient(135deg, #1a7f2b 0%, #2db141 100%);
+            box-shadow: 0 4px 15px -3px rgba(26, 127, 43, 0.4);
+        }
+        .pulse-indicator {
+            box-shadow: 0 0 0 0 rgba(26, 127, 43, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(26, 127, 43, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(26, 127, 43, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(26, 127, 43, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<!-- Screen Wrapper (iOS Phone Context) -->
+<div class="relative mx-auto h-[844px] w-[390px] overflow-hidden bg-slate-200 shadow-2xl ring-1 ring-slate-900/5 sm:rounded-[3rem]">
+<!-- Mock App Background Content (Subtly Darkened) -->
+<div class="absolute inset-0 bg-white p-6">
+<div class="space-y-4 opacity-40">
+<div class="h-8 w-1/3 rounded bg-slate-200"></div>
+<div class="h-40 w-full rounded-xl bg-slate-100"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-24 rounded-lg bg-slate-100"></div>
+<div class="h-24 rounded-lg bg-slate-100"></div>
+</div>
+<div class="h-64 w-full rounded-xl bg-slate-100"></div>
+</div>
+</div>
+<!-- Overlay Backdrop -->
+<div class="absolute inset-0 z-10 bg-black/40 backdrop-blur-[2px]"></div>
+<!-- Premium Bottom Sheet Modal -->
+<div class="absolute inset-x-0 bottom-0 z-20 flex h-[85%] flex-col bg-white shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.3)] rounded-t-2xl">
+<!-- Bottom Sheet Handle -->
+<div class="flex h-6 w-full items-center justify-center">
+<div class="h-1.5 w-10 rounded-full bg-slate-200"></div>
+</div>
+<!-- Header Section -->
+<header class="flex items-center justify-between border-b border-slate-50 px-6 pb-4 pt-2">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+</div>
+<div class="pulse-indicator absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-primary"></div>
+</div>
+<div>
+<h2 class="text-lg font-extrabold tracking-tight text-slate-900">ศูนย์ช่วยเหลือ TH-LOTTO</h2>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold text-primary">ออนไลน์</span>
+</div>
+</div>
+</div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto bg-[#F9FBFA] p-6 space-y-6">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="rounded-full bg-slate-200/50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">วันนี้</span>
+</div>
+<!-- Admin Message -->
+<div class="flex max-w-[85%] items-end gap-2">
+<div class="h-8 w-8 shrink-0 rounded-full bg-white shadow-sm flex items-center justify-center border border-slate-100">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span>
+</div>
+<div class="group relative">
+<div class="rounded-2xl rounded-bl-none bg-white p-4 text-sm leading-relaxed text-slate-700 shadow-sm ring-1 ring-slate-100">
+                            สวัสดีค่ะ มีอะไรให้แอดมินช่วยเหลือไหมคะ?
+                        </div>
+<span class="ml-1 mt-1 block text-[10px] text-slate-400">10:30 น.</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end gap-1">
+<div class="max-w-[85%]">
+<div class="glass-gradient rounded-2xl rounded-br-none px-5 py-4 text-sm leading-relaxed text-white">
+                            สอบถามเรื่องการถอนเงินครับ
+                        </div>
+</div>
+<div class="flex items-center gap-1 px-1">
+<span class="text-[10px] text-slate-400">10:31 น. • อ่านแล้ว</span>
+<span class="material-symbols-outlined text-[10px] text-primary">done_all</span>
+</div>
+</div>
+<!-- Admin Typing Indicator (Subtle Premium Touch) -->
+<div class="flex max-w-[85%] items-center gap-2 pt-2">
+<div class="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-slate-100">
+<span class="material-symbols-outlined text-sm text-primary">support_agent</span>
+</div>
+<div class="flex items-center gap-1 rounded-full bg-slate-200/50 px-4 py-3">
+<div class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"></div>
+<div class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:0.2s]"></div>
+<div class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:0.4s]"></div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="border-t border-slate-100 bg-white p-4 pb-8">
+<div class="flex items-center gap-2">
+<button class="flex h-12 w-12 items-center justify-center rounded-full text-slate-400 hover:bg-slate-50">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="relative flex-1">
+<input class="h-12 w-full rounded-full border-none bg-slate-100 px-5 pr-12 text-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-primary/20" placeholder="พิมพ์ข้อความ..." type="text"/>
+<button class="absolute right-1.5 top-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+<!-- Quick Actions (Premium Feature) -->
+<div class="mt-4 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">สถานะการถอน</button>
+<button class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">เงื่อนไขโบนัส</button>
+<button class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">ติดต่อเจ้าหน้าที่</button>
+</div>
+<!-- Safe Area Indicator -->
+<div class="mt-4 flex justify-center">
+<div class="h-1.5 w-32 rounded-full bg-slate-200"></div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

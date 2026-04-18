@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TH-LOTTO Premium Admin CMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Prompt', sans-serif; }
+        .font-headline { font-family: 'Manrope', 'Prompt', sans-serif; }
+        .font-label { font-family: 'Inter', 'Prompt', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary-fixed-dim": "#dec800",
+                "surface-tint": "#006e1d",
+                "surface-dim": "#d9dadb",
+                "on-tertiary-fixed": "#201c00",
+                "secondary": "#006e1d",
+                "on-secondary-fixed": "#002204",
+                "surface-container-low": "#f3f4f5",
+                "on-tertiary": "#ffffff",
+                "on-background": "#191c1d",
+                "on-secondary-fixed-variant": "#005314",
+                "on-error-container": "#93000a",
+                "surface-variant": "#e1e3e4",
+                "on-error": "#ffffff",
+                "tertiary-fixed": "#fce42b",
+                "tertiary": "#6a5f00",
+                "outline": "#6f7a6c",
+                "on-surface": "#191c1d",
+                "surface-container-highest": "#e1e3e4",
+                "primary": "#00631a",
+                "primary-container": "#1a7e2a",
+                "secondary-container": "#97f994",
+                "on-tertiary-fixed-variant": "#504700",
+                "on-secondary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "inverse-on-surface": "#f0f1f2",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#7cdc7b",
+                "on-primary": "#ffffff",
+                "on-tertiary-container": "#484000",
+                "secondary-fixed-dim": "#7cdc7b",
+                "on-secondary-container": "#097522",
+                "primary-fixed-dim": "#7cdc7b",
+                "outline-variant": "#bfcab9",
+                "secondary-fixed": "#97f994",
+                "tertiary-container": "#c0ac00",
+                "on-primary-fixed-variant": "#005314",
+                "on-primary-fixed": "#002204",
+                "surface": "#f8f9fa",
+                "background": "#f8f9fa",
+                "surface-container-high": "#e7e8e9",
+                "on-surface-variant": "#3f4a3d",
+                "surface-container": "#edeeef",
+                "error": "#ba1a1a",
+                "surface-bright": "#f8f9fa",
+                "on-primary-container": "#c6ffbf",
+                "primary-fixed": "#97f994",
+                "inverse-surface": "#2e3132"
+              },
+              fontFamily: {
+                "headline": ["Manrope", "Prompt"],
+                "body": ["Manrope", "Prompt"],
+                "label": ["Inter", "Prompt"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex overflow-hidden">
+<!-- NavigationDrawer (Shared) -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col pt-4 bg-slate-50 dark:bg-slate-950 h-screen w-72 border-r border-slate-200 dark:border-slate-800 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+</div>
+<span class="text-emerald-800 dark:text-emerald-400 font-bold text-lg font-headline">TH-LOTTO Premium</span>
+</div>
+<div class="px-4 py-3 flex items-center gap-3 mb-6 bg-white mx-4 rounded-2xl shadow-sm border border-slate-100">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional headshot of a male system administrator in a dark suit with a clean office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyGoiuq3WYKILWgvcnTfIYwxoEw2TH4dxtGc4_gGHSQtNEjbYl3Q9U6QiT1lkwtMziXrWMyx9yEKa5xKl245Q_vhZiq1BXZL0t6ofA3JdnkGSAvKkdX3wP337ANjg6V3xuGYlozZaPVCt_Mmmj72doM9iOpHqXOAP-X7-RIw23xpJTZFcw5zKeqcLQkq5OgK6eVJgXIox0xOnvvvFVRh59gX427SdD1e17fRVkjpJeOzeXmHGRzUb1FgsD1FL0AY77g61wJM9Rh6C5"/>
+<div>
+<p class="font-['Manrope'] text-sm font-bold text-slate-900">System Administrator</p>
+<p class="text-[11px] text-emerald-600 font-bold uppercase tracking-tighter">Premium Access</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 px-4 py-3 cursor-pointer transition-transform active:translate-x-1 font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 px-4 py-3 cursor-pointer transition-transform active:translate-x-1 font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span>Content CMS</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 px-4 py-3 cursor-pointer transition-transform active:translate-x-1 font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span>Lottery Config</span>
+</a>
+<a class="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full mx-2 my-1 px-4 py-3 cursor-pointer transition-transform active:translate-x-1 font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span>Financials</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-full mx-2 my-1 px-4 py-3 cursor-pointer transition-transform active:translate-x-1 font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 border-t border-slate-200">
+<button class="flex items-center gap-3 w-full text-red-600 px-4 py-3 hover:bg-red-50 rounded-full transition-colors font-semibold text-sm">
+<span class="material-symbols-outlined">logout</span>
+<span>ออกจากระบบ</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 h-screen overflow-y-auto md:ml-72 pb-24 md:pb-8 bg-surface">
+<!-- TopAppBar (Shared) -->
+<header class="flex justify-between items-center px-6 h-16 w-full sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-slate-600">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-black text-emerald-800 dark:text-emerald-400 tracking-tight font-headline">Financials</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-tertiary-fixed rounded-full border border-tertiary-container">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[12px] font-bold text-on-tertiary-container">SECURE MODE</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 cursor-pointer transition-colors active:scale-95">
+<span class="material-symbols-outlined text-xl">settings</span>
+</div>
+<img class="w-8 h-8 rounded-full border-2 border-primary-container object-cover" data-alt="Close up of system admin avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9TyEd-TO8G1xW5H1_uFO-8m0dVR72v77SQoNl43Rqy87MCTq7vySVKMWYXcK5l_bWP9g440anxTmqP09rM4sYJq7UPdfM4dXm8zo1wPAi1o0qkJdDCWj33kF7wOISXHX0Q9SH0TdMn0LVo_dHR1KCfMiHYwSU2SrmWPDQ09FodUyhylW8VnsD7eNdRkKKgxGNVnxUQabxD8zRBTdaWY0XlF0vpa2ueWTq7QtkoCxCrDcrMSdOnyJXUmzWlw5tx4j2frqNzgunPxXV"/>
+</div>
+</header>
+<div class="p-4 md:p-8 max-w-7xl mx-auto space-y-8">
+<!-- Bento Layout Header Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Balance Card -->
+<div class="lg:col-span-2 relative overflow-hidden bg-gradient-to-br from-emerald-900 to-emerald-700 rounded-lg p-8 text-white shadow-xl shadow-emerald-900/10">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<p class="text-emerald-200 text-sm font-medium uppercase tracking-widest mb-2">Total System Liquidity</p>
+<h2 class="text-4xl md:text-5xl font-black mb-6">฿12,450,000.00</h2>
+<div class="flex flex-wrap gap-4">
+<button class="bg-tertiary-fixed text-on-tertiary-fixed px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+                                เติมเครดิตเข้าระบบ
+                            </button>
+<button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined text-lg">history</span>
+                                ดูประวัติธุรกรรม
+                            </button>
+</div>
+</div>
+</div>
+<!-- Support Summary Card -->
+<div class="bg-white rounded-lg p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600">contact_support</span>
+                            ข้อมูลติดต่อซัพพอร์ต
+                        </h3>
+<p class="text-slate-500 text-sm mb-6">Support Info (Line ID, Phone)</p>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">chat</span>
+</div>
+<span class="text-sm font-bold text-emerald-900">Line Official</span>
+</div>
+<span class="text-sm font-medium text-emerald-700">@thlotto_vip</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-2xl border border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-slate-700 rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">call</span>
+</div>
+<span class="text-sm font-bold text-slate-900">Hotline</span>
+</div>
+<span class="text-sm font-medium text-slate-700">02-123-4567</span>
+</div>
+</div>
+<button class="mt-6 w-full py-2.5 text-emerald-700 font-bold border-2 border-emerald-100 rounded-full hover:bg-emerald-50 transition-colors">แก้ไขข้อมูลติดต่อ</button>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Section 1: Admin Bank Accounts -->
+<div class="xl:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 leading-tight">บัญชีธนาคารรับฝาก</h3>
+<p class="text-sm text-slate-500">จัดการบัญชีธนาคารแอดมิน (Add/Edit accounts)</p>
+</div>
+</div>
+<button class="bg-primary text-white px-5 py-2 rounded-full font-bold flex items-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">add</span>
+                            เพิ่มบัญชี
+                        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Bank Card 1 -->
+<div class="bg-white border border-slate-200 rounded-lg p-5 group hover:border-emerald-300 transition-colors relative overflow-hidden">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white font-black text-xl">K</div>
+<div>
+<p class="font-bold text-slate-900">กสิกรไทย (K-Bank)</p>
+<p class="text-xs text-slate-400 font-mono tracking-wider">SAVINGS ACCOUNT</p>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">ACTIVE</span>
+</div>
+<div class="space-y-2 mb-6">
+<p class="text-xl font-headline font-bold text-slate-900 tracking-tighter">044-8-32XXX-X</p>
+<p class="text-sm text-slate-600">บจก. ทีเอช ล็อตโต้ พรีเมียม</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-slate-50 rounded-full text-slate-600 text-xs font-bold hover:bg-slate-100 transition-colors">แก้ไข</button>
+<button class="w-10 h-10 flex items-center justify-center bg-red-50 text-red-500 rounded-full hover:bg-red-100 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Bank Card 2 -->
+<div class="bg-white border border-slate-200 rounded-lg p-5 group hover:border-emerald-300 transition-colors relative overflow-hidden">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-purple-700 rounded-xl flex items-center justify-center text-white font-black text-xl">S</div>
+<div>
+<p class="font-bold text-slate-900">ไทยพาณิชย์ (SCB)</p>
+<p class="text-xs text-slate-400 font-mono tracking-wider">SAVINGS ACCOUNT</p>
+</div>
+</div>
+<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">ACTIVE</span>
+</div>
+<div class="space-y-2 mb-6">
+<p class="text-xl font-headline font-bold text-slate-900 tracking-tighter">156-2-98XXX-X</p>
+<p class="text-sm text-slate-600">บจก. ทีเอช ล็อตโต้ พรีเมียม</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-slate-50 rounded-full text-slate-600 text-xs font-bold hover:bg-slate-100 transition-colors">แก้ไข</button>
+<button class="w-10 h-10 flex items-center justify-center bg-red-50 text-red-500 rounded-full hover:bg-red-100 transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: System Limits -->
+<div class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-tertiary-fixed text-on-tertiary-fixed rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">lock_open</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 leading-tight">ขีดจำกัดระบบ</h3>
+<p class="text-sm text-slate-500">Deposit/Withdraw, Daily quotas</p>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+<div class="p-6 space-y-6">
+<!-- Limit Item 1 -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-slate-700">ฝากเงินขั้นต่ำ - สูงสุด</label>
+<span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">PER TRANSACTION</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex-1 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">MIN</span>
+<input class="w-full pl-12 pr-4 py-2 bg-slate-50 border-none rounded-2xl font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500" type="text" value="100"/>
+</div>
+<div class="flex-1 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">MAX</span>
+<input class="w-full pl-12 pr-4 py-2 bg-slate-50 border-none rounded-2xl font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500" type="text" value="1,000,000"/>
+</div>
+</div>
+</div>
+<!-- Limit Item 2 -->
+<div class="space-y-3 border-t border-slate-100 pt-6">
+<div class="flex justify-between items-center">
+<label class="text-sm font-bold text-slate-700">ถอนเงินขั้นต่ำ - สูงสุด</label>
+<span class="text-[11px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">PER TRANSACTION</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex-1 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">MIN</span>
+<input class="w-full pl-12 pr-4 py-2 bg-slate-50 border-none rounded-2xl font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500" type="text" value="300"/>
+</div>
+<div class="flex-1 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">MAX</span>
+<input class="w-full pl-12 pr-4 py-2 bg-slate-50 border-none rounded-2xl font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500" type="text" value="500,000"/>
+</div>
+</div>
+</div>
+<!-- Limit Item 3 -->
+<div class="space-y-3 border-t border-slate-100 pt-6">
+<label class="text-sm font-bold text-slate-700 block">โควตาถอนเงินรายวันต่อคน</label>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs">ครั้งต่อวัน</span>
+<input class="w-full pl-4 pr-16 py-2 bg-slate-50 border-none rounded-2xl font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500" type="number" value="5"/>
+</div>
+</div>
+<button class="w-full bg-emerald-800 text-white py-3 rounded-full font-bold shadow-lg shadow-emerald-900/10 hover:bg-emerald-900 transition-colors mt-2">
+                                บันทึกการตั้งค่าขีดจำกัด
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Monitoring Table (Asymmetric Layout addition) -->
+<div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+<h4 class="font-bold text-slate-900">ประวัติการปรับปรุงระบบ (ล่าสุด)</h4>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer">more_horiz</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 text-[11px] font-black text-slate-400 uppercase tracking-widest">
+<th class="px-6 py-3">Timestamp</th>
+<th class="px-6 py-3">Action</th>
+<th class="px-6 py-3">Administrator</th>
+<th class="px-6 py-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">2023-10-27 14:22</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800">Update Min Deposit Limit</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-[10px] font-bold text-emerald-700">SA</div>
+<span class="text-xs text-slate-600">Admin_01</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold text-emerald-600 px-2 py-0.5 bg-emerald-50 rounded-full">SUCCESS</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">2023-10-27 09:15</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-800">New Admin Bank Added (K-Bank)</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-[10px] font-bold text-emerald-700">SA</div>
+<span class="text-xs text-slate-600">Admin_01</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold text-emerald-600 px-2 py-0.5 bg-emerald-50 rounded-full">SUCCESS</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Shared) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-emerald-500 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-emerald-500 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/50 rounded-2xl px-3 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Finance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-emerald-500 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-wider">Alerts</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB Contextual) -->
+<div class="fixed bottom-24 right-6 md:bottom-8 md:right-8 z-40">
+<button class="w-14 h-14 bg-tertiary shadow-xl shadow-tertiary-container/30 rounded-full flex items-center justify-center text-on-tertiary hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">support_agent</span>
+</button>
+</div>
+</body></html>

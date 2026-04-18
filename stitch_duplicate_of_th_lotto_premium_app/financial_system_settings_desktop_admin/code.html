@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Prompt:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#476b45",
+              "secondary-container": "#c2ebbb",
+              "inverse-on-surface": "#edf3e7",
+              "surface-container-low": "#f0f5ea",
+              "inverse-primary": "#7bdc7b",
+              "surface-container-highest": "#dfe4d9",
+              "on-background": "#181d16",
+              "tertiary-fixed": "#ffe088",
+              "on-surface": "#181d16",
+              "tertiary-container": "#cca72f",
+              "on-tertiary-container": "#4e3d00",
+              "surface-container": "#eaf0e4",
+              "on-surface-variant": "#3f4a3d",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#cdffc5",
+              "inverse-surface": "#2c322b",
+              "surface-dim": "#d6dcd1",
+              "secondary-fixed-dim": "#a9d1a3",
+              "secondary-fixed": "#c4edbd",
+              "surface": "#f6fbf0",
+              "on-tertiary-fixed": "#241a00",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#002204",
+              "surface-variant": "#dfe4d9",
+              "outline": "#6f7a6c",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#e9c349",
+              "on-tertiary-fixed-variant": "#574500",
+              "on-primary-fixed-variant": "#005314",
+              "primary": "#00641b",
+              "error": "#ba1a1a",
+              "primary-container": "#1a7f2b",
+              "tertiary": "#735c00",
+              "secondary": "#436741",
+              "outline-variant": "#becab9",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#97f994",
+              "on-error": "#ffffff",
+              "on-secondary-fixed-variant": "#2c4f2b",
+              "primary-fixed-dim": "#7bdc7b",
+              "surface-tint": "#006e1e",
+              "on-error-container": "#93000a",
+              "background": "#f6fbf0",
+              "surface-container-high": "#e4eadf",
+              "surface-bright": "#f6fbf0",
+              "on-secondary-fixed": "#002204"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "prompt": ["Prompt"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-layering {
+            border: none !important;
+        }
+        body {
+            background-color: #f6fbf0;
+            color: #181d16;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-50 bg-stone-50 flex flex-col py-10 px-6 gap-8 tonal-layering">
+<div class="flex items-center gap-4 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="font-manrope font-black text-emerald-900 text-lg leading-tight">Lottery CMS</h1>
+<p class="font-prompt text-[10px] uppercase tracking-widest text-stone-400 font-medium">High-Stakes Admin</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-400 hover:text-emerald-700 transition-all font-prompt text-xs uppercase tracking-widest font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-400 hover:text-emerald-700 transition-all font-prompt text-xs uppercase tracking-widest font-medium" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span>Draw Management</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-400 hover:text-emerald-700 transition-all font-prompt text-xs uppercase tracking-widest font-medium" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Ticket Ledger</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-400 hover:text-emerald-700 transition-all font-prompt text-xs uppercase tracking-widest font-medium" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span>Winner Circles</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-emerald-900 font-bold border-r-2 border-emerald-800 transition-all font-prompt text-xs uppercase tracking-widest font-medium" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Financials</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-stone-400 hover:text-emerald-700 transition-all font-prompt text-xs uppercase tracking-widest font-medium" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span>Audit Logs</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2">
+<button class="w-full bg-primary hover:bg-primary-container text-white py-4 rounded-full font-prompt text-xs uppercase tracking-widest font-bold transition-all shadow-lg active:scale-95">
+                Create New Draw
+            </button>
+<div class="pt-6 border-t border-stone-100 flex flex-col gap-1">
+<a class="flex items-center gap-4 px-4 py-2 text-stone-400 font-prompt text-[10px] uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-sm">cloud_done</span>
+<span>System Status</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-stone-400 font-prompt text-[10px] uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] z-40 bg-white/80 backdrop-blur-xl h-20 flex justify-between items-center px-8 shadow-[0_16px_64px_-12px_rgba(24,29,22,0.06)]">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold tracking-tighter text-emerald-950 font-manrope">Financials</h2>
+<div class="h-6 w-px bg-stone-200"></div>
+<nav class="flex gap-8">
+<a class="text-emerald-700 font-bold font-manrope tracking-tight text-sm" href="#">System Overview</a>
+<a class="text-stone-500 font-manrope tracking-tight text-sm hover:text-emerald-700 transition-colors" href="#">Bank Management</a>
+<a class="text-stone-500 font-manrope tracking-tight text-sm hover:text-emerald-700 transition-colors" href="#">Support Channels</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-stone-400 group-hover:text-emerald-700 cursor-pointer transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-tertiary rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-stone-400 hover:text-emerald-700 cursor-pointer transition-colors">settings</span>
+<div class="flex items-center gap-3 pl-4 border-l border-stone-100">
+<div class="text-right">
+<p class="text-xs font-bold text-emerald-950">Admin User</p>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest">Super Administrator</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full bg-stone-100 object-cover border-2 border-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDmLGfQ1242SQoZhaxAwG-WRCAdi_CeZMkMJQptUwns01C1qtKE4rsEeLBsTbu79Tt6bslD0vGvEK-HtbFeQdBSK99w98FY7I2_XU-ZDiTMtufmoZaAXqmgWxfTe0r93zxkHxRcDn435KfQ5Nx9yabvmcCNfvqgutrRwQ6ClyhTG6ziyjIYt4z4Fu8smxRpnLLO-z7D32tc1LUCwuqvzFgXhGlEjQQUxyh3272bWiKzJb6SqFmFpdVDml0lQSPizpherv8XaZ7-wnc"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-28 pb-20 pl-[312px] pr-8 min-h-screen">
+<!-- Section 1: Liquidity Summary -->
+<section class="mb-10">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="font-manrope font-extrabold text-3xl text-emerald-950 tracking-tight">System Liquidity</h3>
+<p class="text-stone-500 font-prompt text-sm mt-1 uppercase tracking-wider">Real-time assets across all operational accounts</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-3 bg-surface-container-high text-emerald-900 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">history</span> View History
+                    </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary-container text-white rounded-full text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined text-lg">add_card</span> Manual Deposit
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Balance Card -->
+<div class="col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-[0_8px_32px_-8px_rgba(24,29,22,0.04)] flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-emerald-50 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 text-tertiary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-prompt text-xs font-bold uppercase tracking-widest">Total Sovereign Assets</span>
+</div>
+<h4 class="font-manrope text-6xl font-black text-emerald-950 tracking-tighter mb-4">
+<span class="text-tertiary text-4xl mr-1 font-light">$</span>14,290,550.<span class="text-emerald-700/50 text-3xl">82</span>
+</h4>
+<div class="flex gap-8 mt-8">
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold mb-1">24h Change</p>
+<p class="text-emerald-600 font-prompt font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +2.4%
+                                </p>
+</div>
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold mb-1">Monthly Yield</p>
+<p class="text-tertiary font-prompt font-bold">+ $842,000</p>
+</div>
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold mb-1">Risk Status</p>
+<p class="text-emerald-900 font-prompt font-bold flex items-center gap-1 uppercase text-[10px]">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Optimal
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats Side -->
+<div class="col-span-4 grid grid-rows-2 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Unsettled Payouts</p>
+<p class="text-xl font-manrope font-extrabold text-emerald-950">$240,105</p>
+</div>
+</div>
+<div class="bg-emerald-900 rounded-xl p-6 shadow-sm flex items-center gap-4 text-white">
+<div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed">shield_with_heart</span>
+</div>
+<div>
+<p class="text-[10px] text-emerald-200/60 uppercase tracking-widest font-bold">Reserve Fund</p>
+<p class="text-xl font-manrope font-extrabold">$2,500,000</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid for Support & Bank Accounts -->
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- Section 2: Support Info Management -->
+<div class="col-span-4">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-manrope font-bold text-xl text-emerald-950">Support Channels</h3>
+<button class="text-primary hover:text-primary-container text-xs font-bold font-prompt uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">edit</span> Edit All
+                    </button>
+</div>
+<div class="space-y-4">
+<!-- Support Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Line Official ID</p>
+<p class="text-sm font-prompt font-semibold text-emerald-950">@SovereignLedger</p>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-stone-50 rounded-lg text-stone-400">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+</div>
+<!-- Support Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold">Customer Hotline</p>
+<p class="text-sm font-prompt font-semibold text-emerald-950">+1 (888) 500-2000</p>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-stone-50 rounded-lg text-stone-400">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+</div>
+<!-- Support Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all border-l-4 border-tertiary">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div>
+<p class="text-[10px] text-stone-400 uppercase tracking-widest font-bold">VIP Concierge</p>
+<p class="text-sm font-prompt font-semibold text-emerald-950">concierge.sl.io</p>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-stone-50 rounded-lg text-stone-400">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: System Bank Accounts -->
+<div class="col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-manrope font-bold text-xl text-emerald-950">Receiving Bank Accounts</h3>
+<button class="px-5 py-2.5 bg-emerald-50 text-primary hover:bg-emerald-100 rounded-full text-xs font-bold font-prompt uppercase tracking-widest flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg">add_circle</span> Add New Account
+                    </button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-stone-50/50">
+<th class="px-8 py-5 text-[10px] text-stone-400 uppercase tracking-widest font-bold">Institution</th>
+<th class="px-8 py-5 text-[10px] text-stone-400 uppercase tracking-widest font-bold">Account Details</th>
+<th class="px-8 py-5 text-[10px] text-stone-400 uppercase tracking-widest font-bold">Type</th>
+<th class="px-8 py-5 text-[10px] text-stone-400 uppercase tracking-widest font-bold">Status</th>
+<th class="px-8 py-5 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-stone-50">
+<!-- Bank Account Row 1 -->
+<tr class="hover:bg-stone-50/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-stone-100 p-2">
+<img class="w-full h-full object-contain" data-alt="minimalist professional bank logo with geometric shape in dark navy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9TBeUglHheo8je3p2dRrkkiufhZDfC7UdMWnC57B6camyUFZtd8mQs6DuDKCJAnCBoB06iPrjVtKBW1uM6ZNWQKN68mYE8YWMrXPKFXfRgJ-T7srzeAbgmvhktmeYb-JzS-JNsKUEFJ8JGdDTfoeEK_86Qj0LoAMuIJJwQMeAT77587pRbNGR3aCv9Hr1AKXtOVh2VU-Vc1ji00auadX17Kz7anavE8aTZZRoVOHrgPErJQct5uo-qb9rnTWH6atJtFhA9iM9pv0V"/>
+</div>
+<div>
+<p class="font-prompt font-bold text-emerald-950 text-sm">Royal Chase Financial</p>
+<p class="text-[10px] text-stone-400 uppercase font-medium">Global Clearing</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<p class="font-mono text-xs text-stone-600">8820-XXXX-XXXX-4921</p>
+<p class="text-[10px] text-stone-400 font-medium">SOVEREIGN HOLDINGS LTD</p>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-[10px] font-bold text-emerald-900 uppercase tracking-wider">Deposit Only</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-950">Active</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-stone-300 hover:text-emerald-700 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Bank Account Row 2 -->
+<tr class="hover:bg-stone-50/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-stone-100 p-2">
+<img class="w-full h-full object-contain" data-alt="sleek corporate banking emblem with golden accents on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB93Jy6aNt4BnYLxd2uPwygbvX9bgOFQhuVskVLrnU9_xbHI4DBs2lTAauOPkYM4kmhzOBAc5TXu4jVSL_3NK4G7PyopzfAOgY106nwaV8C_1DC8hzycojJk5revDf_Q_ikSTf0Mxm8uh3xT_RVoyZFxbGkSu9SgoHsfNeCyg1G98ge_6cQAK6RrMgDRtIyU6VTXrXpOYKnPKwmbQE2uXsv5_Udl1n-hW-t5QXRWHV9b5uvkWVovy7-sFevgHytOxP7RxXJFxX3Lc8"/>
+</div>
+<div>
+<p class="font-prompt font-bold text-emerald-950 text-sm">Meridian Trust</p>
+<p class="text-[10px] text-stone-400 uppercase font-medium">Local Operations</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<p class="font-mono text-xs text-stone-600">1104-XXXX-XXXX-9930</p>
+<p class="text-[10px] text-stone-400 font-medium">SL SYSTEM DISBURSEMENT</p>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-tertiary-container/10 rounded-full text-[10px] font-bold text-tertiary uppercase tracking-wider">Multi-Purpose</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold text-emerald-950">Active</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-stone-300 hover:text-emerald-700 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Bank Account Row 3 (Inactive) -->
+<tr class="hover:bg-stone-50/30 transition-colors group bg-stone-50/20">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4 opacity-50">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-stone-100 p-2 grayscale">
+<img class="w-full h-full object-contain" data-alt="minimalist bank logo with clean sans-serif typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2LmM2wPJKj6oxcG-21oZcZ8wg-NB9pFv-zbG01oyAUz3LkWXFpY0V4nWxnQU45nBnuu1UZQszP4Qn_TkqhukktsyBKZTiRgulz620WUbdMdRLeOkqvr2oFCYUixiokUrwnWxJOdAePokakOXqnOyJsDrxwfUUopa__6SZI9b-huwvd4332Y3hgyTW2zkC7hQDqG_0uzpVrP9bRQDbgFlykjHQaJVFHjgWSdAb_9uYb8718FWWBJtJYZHwexP9clMi1IyGg_3zKiph"/>
+</div>
+<div>
+<p class="font-prompt font-bold text-emerald-950 text-sm">Apex Global Bank</p>
+<p class="text-[10px] text-stone-400 uppercase font-medium">Legacy Vault</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 opacity-50">
+<p class="font-mono text-xs text-stone-600">3392-XXXX-XXXX-0012</p>
+<p class="text-[10px] text-stone-400 font-medium">SL ARCHIVE POOL</p>
+</td>
+<td class="px-8 py-6 opacity-50">
+<span class="px-3 py-1 bg-stone-200 rounded-full text-[10px] font-bold text-stone-500 uppercase tracking-wider">Restricted</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2 opacity-60">
+<span class="w-2 h-2 rounded-full bg-stone-300"></span>
+<span class="text-xs font-bold text-stone-400">Offline</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-stone-300 hover:text-emerald-700 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 bg-stone-50/30 border-t border-stone-50 flex justify-center">
+<button class="text-stone-400 text-xs font-bold uppercase tracking-widest hover:text-emerald-700 transition-colors">View All 12 Accounts</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="absolute bottom-0 right-0 w-[calc(100%-280px)] flex justify-between items-center px-12 py-6 bg-transparent">
+<p class="font-manrope text-[10px] tracking-widest uppercase text-stone-400">© 2024 Sovereign Ledger Systems. Encryption AES-256 Active.</p>
+<div class="flex gap-8">
+<a class="font-manrope text-[10px] tracking-widest uppercase text-stone-400 hover:text-emerald-600 transition-opacity no-underline" href="#">Security Protocol</a>
+<a class="font-manrope text-[10px] tracking-widest uppercase text-stone-400 hover:text-emerald-600 transition-opacity no-underline" href="#">API Docs</a>
+<a class="font-manrope text-[10px] tracking-widest uppercase text-stone-400 hover:text-emerald-600 transition-opacity no-underline" href="#">Support</a>
+</div>
+</footer>
+</body></html>
